@@ -49,6 +49,7 @@ def captions_box(accent):
     def cap(cr, words, t, y=1500):
         chunks, cur = [], []
         for i, (w_, s, e) in enumerate(words):
+            if cur and len(" ".join(words[j][0] for j in cur + [i])) > 19: chunks.append(cur); cur = []  # keep long words on their own line
             cur.append(i); txt = " ".join(words[j][0] for j in cur)
             if len(cur) >= 3 or len(txt) >= 16 or w_[-1] in ".,!?:": chunks.append(cur); cur = []
         if cur: chunks.append(cur)
@@ -56,7 +57,7 @@ def captions_box(accent):
         for ch in chunks:
             if words[ch[0]][1] - 0.02 <= t <= words[ch[-1]][2] + 0.2: act = ch
         if not act: return
-        size = 84; font(cr, size); gap = 26
+        size = 84; font(cr, size); gap = 30
         toks = [words[i][0].upper() for i in act]
         ws = [cr.text_extents(x).x_advance for x in toks]; tot = sum(ws) + gap * (len(ws) - 1)
         if tot > 960: size = int(size * 960 / tot); font(cr, size); ws = [cr.text_extents(x).x_advance for x in toks]; tot = sum(ws) + gap * (len(ws) - 1)
