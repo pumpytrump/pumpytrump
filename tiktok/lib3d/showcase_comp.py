@@ -66,7 +66,7 @@ def captions_box(accent):
             on = s <= t < max(e, s + 0.12) + 0.06
             if on:
                 k = back((t - s) / 0.12)
-                cr.save(); cr.translate(x + wd / 2, y - size * 0.32); cr.rotate(math.radians(-2)); cr.scale(k, k)
+                cr.save(); cr.translate(x + wd / 2, y + size * 0.02); cr.rotate(math.radians(-2)); cr.scale(k, k)
                 rrect(cr, -wd / 2 - 16, -size * 0.62, wd + 32, size * 1.22, 18); cr.set_source_rgb(*accent); cr.fill(); cr.restore()
             outlined(cr, tok, x + wd / 2, y, size, WHITE, sw=12, maxw=2000, scale=1.06 if on else 1.0)
             x += wd + gap
