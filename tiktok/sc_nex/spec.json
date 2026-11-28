@@ -1,0 +1,77 @@
+{
+ "id": "nex",
+ "n": 19,
+ "title": "NEX PLAYGROUND",
+ "badge": "NEX PLAYGROUND · AKTIVES SPIELSYSTEM",
+ "voice_id": "kHfXYCwbOq00KgBegten",
+ "voice": "[excited] Nex Playground! [sighs] Draußen regnet's, und die Kids hängen nur am Handy. [excited] Hier: keine Controller, die Kamera erkennt jede Bewegung! Tanzen, springen, Zumba, die ganze Familie macht mit! Black Friday: mit Coupons nur 193,30 Euro! Tipp unten links!",
+ "kw": {
+  "problem": "Mit",
+  "use": "Hier",
+  "price": "Black",
+  "cta": "Tipp"
+ },
+ "room": "xmas",
+ "tv": true,
+ "model": "nex",
+ "mood": "sad",
+ "action": "dance",
+ "accent": "#21b3a0",
+ "particle": "#f2dd6a",
+ "h": 0.2,
+ "price": "193,30 €",
+ "pct": "COUPON",
+ "char": {
+  "female": false,
+  "hair": "short",
+  "beard": "stubble",
+  "tee": [
+   0.2,
+   0.28,
+   0.26
+  ],
+  "shirt": [
+   0.12,
+   0.13,
+   0.18
+  ],
+  "hair_col": [
+   0.22,
+   0.14,
+   0.08
+  ],
+  "skin": [
+   0.84,
+   0.63,
+   0.5
+  ],
+  "open_shirt": true
+ },
+ "notice": "USK ab 6. Spiele-Abo „Playpass“ separat erhältlich.",
+ "pills": [
+  [
+   "Handy",
+   "NUR AM HANDY…",
+   "#555555"
+  ],
+  [
+   "Controller",
+   "KEINE CONTROLLER!",
+   "#21b3a0"
+  ],
+  [
+   "Familie",
+   "DIE GANZE FAMILIE",
+   "#8a4fd6"
+  ]
+ ],
+ "card_lines": [
+  "Bewegungsspiele ohne Controller",
+  "223,30 € · mit Coupons 193,30 €"
+ ],
+ "end_sub": "223,30 € · MIT COUPONS NUR 193,30 €",
+ "out": "19_nex_3d.mp4",
+ "card_title": "NEX PLAYGROUND",
+ "deal": "BLACK FRIDAY DEAL",
+ "frames": "0-399"
+}

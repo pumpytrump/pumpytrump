@@ -1,5 +1,6 @@
 sc_ninja
 sc_chunky
+sc_nex
 sc_creatin
 sc_rocka
 sc_snackxl

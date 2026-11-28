@@ -59,6 +59,7 @@ for i, (path, prod, cat, img, price, title, desc, tags) in enumerate(V):
         c = ws[f"{col}{r}"]; c.value = v; c.font = BLACK; c.alignment = WRAP; c.border = BORDER
     ws[f"B{r}"].alignment = CENTER
     if prod.startswith("Suprent FANGS"): ws[f"J{r}"] = 0.10; ws[f"J{r}"].comment = Comment("10 % commission – from your Suprent FANGS screenshot.", "Tracker")
+    if prod == "Nex Playground": ws[f"J{r}"] = 0.15; ws[f"J{r}"].comment = Comment("15 % ≈ 33,50 € per sale at 223,30 € – from your Nex Playground screenshot.", "Tracker")
     for col in "IJKLMNOPQRSTUV":
         c = ws[f"{col}{r}"]; c.fill = IN_FILL; c.border = BORDER
         c.font = BLUE if col not in "K" else Font(name=F, color="0000FF", size=10, bold=True)

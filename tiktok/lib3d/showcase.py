@@ -173,6 +173,38 @@ def container(kind, col):
 
 
 # ------------------------------------------------------------------ main
+def nex_cube(h):
+    """Procedural Nex Playground camera cube (origin bottom centre, front = -Y)."""
+    root = K.empty("prod", (0, 0, 0)); q = h / 2
+    teal = K.mat("nexteal", (0.28, 0.72, 0.64), rough=0.45, coat=0.3); yel = K.mat("nexyel", (0.96, 0.86, 0.3), rough=0.45, coat=0.3)
+    white = K.mat("nexwhite", (0.88, 0.89, 0.9), rough=0.4, coat=0.2)
+    K.box("nexstrip", (h * 0.985, h * 0.985, h * 0.03), (0, 0, h * 0.015), parent=root, m=yel, bevel=0.002)
+    K.box("nexbase", (h, h, h * 0.47), (0, 0, h * 0.03 + h * 0.235), parent=root, m=white, bevel=0.004)
+    for i, (x, y) in enumerate([(-1, -1), (1, -1), (-1, 1), (1, 1)]):
+        K.box(f"nexq{i}", (q - 0.002, q - 0.002, h * 0.5 - 0.002), (x * q / 2, y * q / 2, h * 0.75), parent=root,
+              m=yel if (x, y) == (-1, -1) else teal, bevel=0.004)
+    cz = h * 0.76
+    K.cyl("nexlens", h * 0.12, h * 0.05, (-q / 2, -q - h * 0.012, cz), parent=root, rot=(math.pi / 2, 0, 0),
+          m=K.mat("nexblack", (0.02, 0.02, 0.025), rough=0.25, coat=1.0), verts=32, bevel=0.002)
+    K.sphere("nexglass", h * 0.07, (-q / 2, -q - h * 0.03, cz), scale=(1, 0.45, 1), parent=root,
+             m=K.mat("nexglassm", (0.05, 0.07, 0.1), rough=0.02, coat=1.0, metal=0.3))
+    K.box("nexled", (h * 0.2, h * 0.006, h * 0.025), (q / 2, -q - 0.001, cz + h * 0.02), parent=root,
+          m=K.mat("nexledm", (1, 1, 1), emit=(1, 1, 1), es=6))
+    dot = K.mat("nexdot", (0.25, 0.25, 0.27), rough=0.6)
+    for r in range(7):
+        for c in range(8):
+            K.cyl(f"nexd{r}_{c}", h * 0.009, h * 0.01, (-q - 0.0005, -q * 0.85 + c * h * 0.12, h * 0.08 + r * h * 0.055),
+                  parent=root, rot=(0, math.pi / 2, 0), m=dot, verts=8)
+    return root
+
+def tv_screen(accent):
+    """Wall TV showing a colourful motion game (emissive), visible in the background."""
+    K.box("tvframe", (1.0, 0.04, 0.6), (-0.35, 2.57, 1.75), m=K.mat("tvf", (0.03, 0.03, 0.035), rough=0.3, coat=0.8), bevel=0.01)
+    K.plane("tvscr", 0.94, 0.54, (-0.35, 2.545, 1.75), (math.pi / 2, 0, 0), K.mat("tvs", (0.35, 0.15, 0.6), emit=(0.45, 0.2, 0.8), es=2.5))
+    for i, (x, z, c) in enumerate([(-0.6, 1.62, (1, 0.4, 0.7)), (-0.42, 1.85, (0.3, 0.9, 0.8)), (-0.2, 1.68, (1, 0.85, 0.3)), (-0.05, 1.9, accent)]):
+        K.sphere(f"tvb{i}", 0.05, (x, 2.54, z), scale=(1, 0.1, 1), m=K.mat(f"tvbm{i}", c, emit=c, es=6), seg=16)
+    K.box("tvglow", (0.9, 0.01, 0.5), (-0.35, 2.59, 1.75), m=K.mat("tvg", (0.5, 0.3, 0.9), emit=(0.5, 0.3, 0.9), es=1.5))
+
 def main(HERE):
     A = os.path.join(HERE, "assets")
     S = json.load(open(os.path.join(HERE, "spec.json")))
@@ -187,7 +219,11 @@ def main(HERE):
     from PIL import Image
     im = Image.open(os.path.join(A, "product.png")); ar = im.size[0] / im.size[1]
     PH = S["h"]; PW = PH * ar; TH = S.get("thick", min(0.35 * PW, 0.08))
-    prod = K.extrude("prod", os.path.join(A, "product.png"), PH, TH, side_col=(0.9, 0.9, 0.9), round_k=S.get("round", 0.45))
+    if S.get("model") == "nex":
+        prod = nex_cube(PH); PW = TH = PH
+    else:
+        prod = K.extrude("prod", os.path.join(A, "product.png"), PH, TH, side_col=(0.9, 0.9, 0.9), round_k=S.get("round", 0.45))
+    if S.get("tv"): tv_screen(accent)
     PROD_SPOT = Vector((0.32, 0.68, TOP)); HOOK = Vector((0, 0.62, TOP))
     # glowing turntable for the hook
     ped = K.empty("ped", HOOK)
@@ -350,6 +386,23 @@ def main(HERE):
                 for i, o in enumerate(zz):
                     tt = (u * 0.7 + i * 0.33) % 1.0
                     o.location = K.world_of(K.head, (0.15 + 0.15 * tt, -0.05, 0.25 + 0.3 * tt)); o.scale = (0.6 + tt, 1, 0.6 + tt)
+            elif action == "dance":
+                # motion game: product watches from the counter, character dances with arms up
+                b = u * 2 * math.pi * 1.7; ph = math.sin(b); k2 = ease(u / 0.4)
+                K.hips.location = (0, 0, 0.97 + 0.035 * abs(math.sin(b)) * k2)
+                K.spine.rotation_euler = (0.03, 0.14 * ph * k2, 0.12 * math.sin(b / 2) * k2)
+                K.head.rotation_euler = (-0.05, 0.1 * ph, 0.08 * math.sin(b / 2))
+                if u < dur * 0.5:   # alternating disco arms
+                    K.free_arm("L", vlerp(HAND_L_REST, C + Vector((-0.42, -0.2, 1.72 + 0.12 * ph)), k2), fdir=(0, -0.1, 1), palm=(0, -1, 0), g=0.1)
+                    K.free_arm("R", vlerp(HAND_R_REST, C + Vector((0.4, -0.3, 1.25 - 0.12 * ph)), k2), fdir=(0.3, -0.3, 1), palm=(0, -1, 0), g=0.6)
+                else:               # both arms up, jumping-jack wave
+                    K.free_arm("L", C + Vector((-0.45 - 0.05 * ph, -0.18, 1.7 + 0.08 * ph)), fdir=(-0.2, 0, 1), palm=(0, -1, 0), g=0.1)
+                    K.free_arm("R", C + Vector((0.45 + 0.05 * ph, -0.18, 1.7 - 0.08 * ph)), fdir=(0.2, 0, 1), palm=(0, -1, 0), g=0.1)
+                prod.location = PROD_SPOT; prod.rotation_euler = (0, 0, 0.35)
+                smile, brow, squint, mopen = 1.0, 0.8, 0.5, max(mopen, 0.3)
+                for i, o in enumerate(sparks):
+                    a = t * 3 + i * 2 * math.pi / len(sparks)
+                    o.location = C + Vector((0.5 * math.cos(a), -0.2 + 0.15 * math.sin(a), 1.5 + 0.35 * math.sin(a * 0.7 + i)))
             else:  # show / fire: both hands present it, turning gently
                 hk = ease((u - 0.15) / 0.45)
                 pc = vlerp(PROD_SPOT + Vector((0, 0, PH / 2)), C + Vector((0.0, -0.45, 1.25)), hk)
@@ -398,6 +451,8 @@ def main(HERE):
             return C + Vector((0.05, -1.15 + 0.15 * u, 1.62)), C + Vector((0.0, -0.2, 1.42)), C + Vector((0, -0.3, 1.5)), 2.4
         if t < TL["price"]:
             u = (t - TL["use"]) / max(TL["price"] - TL["use"], 0.5)
+            if action == "dance":
+                return C + Vector((0.3 - 0.15 * u, -1.75, 1.45)), C + Vector((0.05, -0.2, 1.35)), C + Vector((0, -0.3, 1.4)), 2.8
             if action in ("hug", "show", "fire"):
                 return C + Vector((0.12 - 0.1 * u, -1.25, 1.55)), C + Vector((0.0, -0.3, 1.36)), C + Vector((0, -0.45, 1.3)), 2.6
             return C + Vector((0.25 - 0.2 * u, -1.15, 1.5)), C + Vector((0.02, -0.35, 1.3)), C + Vector((0.05, -0.42, 1.3)), 2.6

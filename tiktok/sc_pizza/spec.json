@@ -1,6 +1,6 @@
 {
  "id": "pizza",
- "n": 31,
+ "n": 32,
  "title": "PROTEIN-PIZZABODEN",
  "badge": "MORE TASTE · HIGH-PROTEIN PIZZABODEN",
  "voice_id": "ucRSf046SQyHREQLH4JR",
@@ -65,7 +65,7 @@
   "14,99 € statt 16,19 €"
  ],
  "end_sub": "14,99 € STATT 16,19 €",
- "out": "31_pizza_3d.mp4",
+ "out": "32_pizza_3d.mp4",
  "card_title": "PROTEIN-PIZZABODEN",
  "deal": "BLACK FRIDAY DEAL",
  "frames": "0-383"
