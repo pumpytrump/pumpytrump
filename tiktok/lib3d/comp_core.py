@@ -76,7 +76,7 @@ def run(cfg):
         if k < 0.05: return
         cr.save(); cr.translate(330, 1250); cr.scale(k, k)
         rrect(cr, -290, -110, 600, 220, 26); cr.set_source_rgba(1, 1, 1, 0.97); cr.fill()
-        draw_img(cr, prod, -215, 0, 190)
+        draw_img(cr, prod, -212, 0, min(190, 150 * prod.get_height() / prod.get_width()))
         font(cr, 38); cr.set_source_rgb(0.1, 0.1, 0.12); cr.move_to(-130, -40); cr.show_text(cfg.card_title)
         for i, ln in enumerate(cfg.card_lines):
             font(cr, 27); cr.set_source_rgb(0.35, 0.35, 0.4); cr.move_to(-130, 0 + 38 * i); cr.show_text(ln)
