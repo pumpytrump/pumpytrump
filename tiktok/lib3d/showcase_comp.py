@@ -95,7 +95,7 @@ def price_tag(cr, t, t0, price, old, pct, accent, y0=360):
     if old:
         k2 = back((t - t0 - 0.35) / 0.3)
         if k2 > 0.05:
-            cr.save(); cr.translate(W / 2 - 250, y0 - 150); cr.scale(k2, k2)
+            cr.save(); cr.translate(W / 2 + 250, y0 + 255); cr.scale(k2, k2)
             font(cr, 66); e = cr.text_extents(old)
             rrect(cr, -e.x_advance / 2 - 20, -58, e.x_advance + 40, 82, 18); cr.set_source_rgba(1, 1, 1, 0.94); cr.fill()
             cr.move_to(-e.x_advance / 2, 0); cr.set_source_rgb(0.4, 0.4, 0.45); cr.show_text(old)
