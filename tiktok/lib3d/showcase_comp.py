@@ -25,6 +25,8 @@ def align_captions(script, words):
             for k in range(j1 + 1, j2): out[k] = ""
         elif tag == "delete" and j1 > 0:        # script words whisper merged into the previous one (e.g. "5%." for "5 Prozent")
             out[j1 - 1] = (out[j1 - 1] + " " + " ".join(toks[i1:i2])).strip()
+    for k in range(1, len(out)):              # punctuation-only whisper tokens ("Rücken" "-") merge into the previous word
+        if not re.sub(r"[\W_]", "", out[k]): out[k] = ""
     return out
 
 
