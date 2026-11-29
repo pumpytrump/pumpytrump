@@ -23,6 +23,8 @@ def align_captions(script, words):
         elif tag == "replace":
             out[j1] = " ".join(toks[i1:i2])
             for k in range(j1 + 1, j2): out[k] = ""
+        elif tag == "delete" and j1 > 0:        # script words whisper merged into the previous one (e.g. "5%." for "5 Prozent")
+            out[j1 - 1] = (out[j1 - 1] + " " + " ".join(toks[i1:i2])).strip()
     return out
 
 
