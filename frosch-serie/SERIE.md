@@ -29,6 +29,9 @@ Cheer-Captain Mila (22) liebt Quaki, das Frosch-Maskottchen. Darin steckt Torben
    Endfassung: derselbe Befehl mit `SPP=6 RES=720` in einen neuen Ordner (4 Kerne: rund 1,5 Stunden je Folge). `splitL`/`splitR` landen in eigenen Ordnern.
 4. HUD, Einblendungen und Töne stehen in `folgeN/effekte.py`.
 5. `SRCFPS=30 python studio/compose.py folgeN <ordner> folgeN/stimme.mp3 folgeN.mp4`
+6. `python studio/hoeren.py folgeN folgeN.mp4` erkennt die Sprache im fertigen Ton: Ist jede Zeile trotz Musik und Geräuschen zu verstehen, und kommen die Untertitel mit der Stimme?
+
+**Vor der Endfassung ansehen:** Trägt jede Figur über alle Szenen dasselbe (Froschkopf, Bananenschale, Flecken, Ausweis)? Greifen Hände wirklich um Dinge herum? Blitzt am Bildrand etwas nur ein Bild lang auf? Liegt ein Geräusch genau auf einem kurzen Wort?
 
 Figuren stehen in `studio/kit.py`, Kulissen in `studio/sets.py` und `studio/sets2.py`, die Einstellungen in `studio/shots.py` (Folge 1) und `studio/shots2.py` (Folge 2).
 Schrift: Barlow Semi Condensed (SIL Open Font License).
