@@ -160,8 +160,8 @@ def wrapdecal(img, w, h, prof_r, sy, m, parent, z, off=.012, y0=0):
             i = o.data.loops[li].vertex_index; uv.data[li].uv = ((i % 25)/24, (i//25)/16)
     return o
 _tx = [0]
-def paint(w, h, fn, bg=(0, 0, 0, 0), name=None):
-    im = Image.new('RGBA', (w, h), bg); fn(ImageDraw.Draw(im), im); _tx[0] += 1
+def paint(w, h, fn, bg=(0, 0, 0, 0), name=None, teil=1):   # teil=2: doppelt gross gemalt, dann verkleinert = glatte Kanten
+    im = Image.new('RGBA', (w, h), bg); fn(ImageDraw.Draw(im), im); im = im.reduce(teil) if teil > 1 else im; _tx[0] += 1
     p = f'{TEX}/{os.getpid()}_{_tx[0]}.png'; im.save(p); return p
 def sign(lines, w, h, bg='#ffffff', fg='#111111', size=None, border=None, px=700):
     """lines: str or list of (text, colour, rel size)"""
@@ -279,16 +279,17 @@ class Human:
             jaw = 1-(.30 if fem else .16)*max(0, -z)**1.2-(.06*max(0, z)); x = r*math.cos(a)*.138*jaw; y = r*math.sin(a)*.145*(1-.12*max(0, -z)); return (x, y, z*(.17 if fem else .185)+hz)
         mesh(*grid(hd, 40, 30), sk, H)
         for i in (-1, 1): ball(.032, sk, H, (i*.137, .01, hz-.005), (.45, .8, 1.15))
-        s.eyes = []; ez = hz+.022; ex = .055; er = .037 if fem else .041; WHI = mat('#fbfaf5', .15)
+        s.eyes = []; s.hl = []; ez = hz+.022; ex = .055; er = .037 if fem else .041; WHI = mat('#fbfaf5', .15)
         irc = mat({'mila': '#3f8f4f', 'torben': '#4a7fb5'}.get(style, '#5a3620'), .15); BL = mat('#0c0a0c', .1)
         lid = mat('#8a4fc7', .5) if style == 'mila' else skin(skinc if fem else '#c98f78')
         for i in (-1, 1):
             e = empty(H, (i*ex, -.108, ez)); ball(er, WHI, e, scale=(1, .8, 1.12)); q = empty(e); q.rotation_mode = 'XYZ'
-            ball(er*.52, irc, q, (0, -er*.60, 0), (1, .5, 1), nu=20); ball(er*.30, BL, q, (0, -er*.80, 0), (1, .4, 1), nu=16); ball(er*.13, mat('#ffffff', .1, emit=1.5), q, (er*.2, -er*.96, er*.22), (1, .5, 1), nu=10)
-            up = empty(e); up.rotation_mode = 'XYZ'; ball(er*1.09, lid, up, scale=(1, .84, 1.12), cut=(0, .5)); lo = empty(e); lo.rotation_mode = 'XYZ'; ball(er*1.07, lid if not fem else sk, lo, scale=(1, .84, 1.12), cut=(.5, 1))
+            ball(er*.52, irc, q, (0, -er*.60, 0), (1, .5, 1), nu=20); ball(er*.30, BL, q, (0, -er*.80, 0), (1, .32, 1), nu=20); s.hl.append(ball(er*.13, mat('#ffffff', .1, emit=1.5), q, (er*.2, -er*.855, er*.22), (1, .3, 1), nu=16)); s.er = er
+            e2 = empty(e); e2.scale = (1, .84, 1.12)   # Lider drehen sich innerhalb der Augenform, so kann der Augapfel nie durchstossen
+            up = empty(e2); up.rotation_mode = 'XYZ'; ball(er*1.09, lid, up, cut=(0, .5)); lo = empty(e2); lo.rotation_mode = 'XYZ'; ball(er*1.07, lid if not fem else sk, lo, cut=(.5, 1))
             if fem:
                 for k in range(5):
-                    a = (-.7+k*.35); rod((math.sin(a)*er*1.02, -math.cos(a)*er*.9, 0), (math.sin(a)*er*1.35+i*.004, -math.cos(a)*er*1.35, .012), .0028, BL, up, .001, 6)
+                    a = (-.7+k*.35); rod((math.sin(a)*er*1.02, -math.cos(a)*er*1.07, 0), (math.sin(a)*er*1.35+i*.004, -math.cos(a)*er*1.6, .011), .0028, BL, up, .001, 6)
             br = tube([(-.032*1, -.004, -.004), (0, -.012, .006), (.032, -.002, 0)], [.004, .0075 if fem else .011, .004], mat(hair, .7), empty(H, (i*ex, -.137, ez+er*1.55)), 8).parent; br.rotation_mode = 'XYZ'; br['z0'] = br.location.z
             s.eyes.append((q, up, lo, br, i))
         if fem: ball(.016, sk, H, (0, -.152, hz-.03), (1, 1.2, .85)); ball(.011, sk, H, (0, -.148, hz-.012), (.9, 1, 2))
@@ -348,7 +349,9 @@ class Human:
             if not s.fem: aim(a.sl, sh, a.k)
         s.head.rotation_euler = head
         for q, up, lo, br, i in s.eyes:
-            q.rotation_euler = (-look[1], 0, look[0]); up.rotation_euler = (-.55+blink*1.55 if not s.fem else -.42+blink*1.5, 0, 0); lo.rotation_euler = (.55-blink*.5, 0, 0) if not s.fem else (.75-blink*.6, 0, 0)
+            q.rotation_euler = (-look[1], 0, look[0]); th, tl = (-.42+blink*1.5, .75-blink*.6) if s.fem else (-.55+blink*1.55, .55-blink*.5)
+            up.rotation_euler = (math.atan(.75*math.tan(th)), 0, 0); lo.rotation_euler = (math.atan(.75*math.tan(tl)), 0, 0)
+            el = min(.252, -th-.17-look[1]); z = max(.001, min(1, (tl-th-.1)/.35)); s.hl[i > 0].location = (s.er*.2, -s.er*.883*math.cos(el), s.er*.883*math.sin(el)); s.hl[i > 0].scale = (z, .3, z)   # Lichtpunkt bleibt unter dem Lid und verschwindet, wenn das Auge zugeht
             br.location.z = br['z0']+brow*.018; br.rotation_euler = (0, i*browtilt, 0)
         mo = max(mouth, 0); w = 1+smile*.5-mo*.15; h = .13+mo*.85
         s.lips.scale = (w, 1, h+.05); s.mi.scale = (w, .4, max(h, .05)); s.tong.scale = (w, .5, max(h*.7-.1, .01)); s.tong.location.z = -.02*h; s.teeth.scale = (w*.9, 1, 1 if mo > .18 or smile > .4 else .01); s.teeth.location.z = .020*h

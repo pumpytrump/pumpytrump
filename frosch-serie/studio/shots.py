@@ -77,11 +77,12 @@ def panik(a, b):
     def u(T):
         t = T-a; bob(T); p = C['panik']; k = ease(t, .25, p-a-.1)*(1-.55*ease(T, b-.25, b)); sh = .006*math.sin(T*55)*ease(T, p-.1, p)
         f.pose((sh, 0, 0), 0); f.head.location = (sh, .05*k, 1.36+.25*k); f.head.rotation_euler = (-.22*k, 0, 0)
-        lx = math.sin(T*7)*.5 if T > p-.2 else 0; w = ease(k, .1, .5); t0.pose((sh, lerp(.05, -.085, ease(k, .45, .8)), lerp(-.34, -.09, w)), 0, look=(lx, .1), brow=1.2, browtilt=.35, blink=0 if T > p-.4 else .3, mouth=.2)
+        lx = math.sin(T*7)*.5 if T > p-.2 else 0; w = ease(k, .1, .8); t0.pose((sh, lerp(0, -.085, w), lerp(.055, -.09, w)), 0, look=(lx, .1), brow=1.2, browtilt=.35, blink=0 if T > p-.4 else .3, mouth=.2)
         for q in t0.eyes: q[1].rotation_euler = (-1.0*ease(T, p-.4, p), 0, 0)
         for i, d in enumerate(sw): s = (T*.7+i*.37) % 1; d.location = ((-1)**i*(.03+.018*i), -.146, .30-.12*s); d.scale = (1, .6, 1.5)
         h = V((-.33, -.30, 1.42+.25*k)); aim(arm, (-.62, -.55, .8+.25*k), h); hd.set(h, (.5, .15, 1), .5, .4)
         q = ease(t, 0, b-a); c.set((.0, lerp(-2.2, -1.65, q), 1.42), (0, 0, lerp(1.6, 1.53, q)), 40)
+    u.vorne = lambda T: (f.head, t0.head) if T > a+.5 else None
     return u
 def saison(a, b):
     bob = arena(); c = Cam(); f = Frog(); m = Human('mila', **MI); p = C['perfekt']

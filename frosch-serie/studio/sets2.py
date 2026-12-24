@@ -39,8 +39,8 @@ def peel(parent, loc, s=1):
     return e
 def washer(x, y=1.2, z=0, col='#f3f1ec', door=True):
     e = empty(None, (x, y, z)); box((.72, .66, .96), mat(col, .3), e, (0, 0, .48), bev=.03); torus(.235, .035, mat('#c9ccd4', .2, metal=.8), e, (0, -.335, .47)); 
-    box((.66, .02, .15), mat('#33415c', .4), e, (0, -.335, .85)); cyl(.045, .04, mat('#f3f1ec', .3), e, (.2, -.36, .85), (math.pi/2, 0, 0)); box((.2, .01, .08), mat('#ffb93c', .4, emit=1.2), e, (-.18, -.348, .85))
-    for k in range(3): ball(.014, mat(['#ff5a5a', '#7dff6a', '#7cc8ff'][k], .3, emit=1.5), e, (-.02+k*.05, -.348, .85), nu=8)
+    box((.66, .02, .15), mat('#33415c', .4), e, (0, -.335, .85)); cyl(.053, .012, mat('#aeb2be', .3, metal=.5), e, (.2, -.349, .85), (math.pi/2, 0, 0), nu=64); cyl(.044, .018, mat('#f3f1ec', .3), e, (.2, -.36, .85), (math.pi/2, 0, 0), nu=64); box((.007, .004, .034), mat('#33415c', .4), e, (.2, -.3695, .863), bev=.001); box((.2, .01, .08), mat('#ffb93c', .4, emit=1.2), e, (-.18, -.348, .85))
+    for k in range(3): ball(.014, mat(['#ff5a5a', '#7dff6a', '#7cc8ff'][k], .3, emit=1.5), e, (-.02+k*.05, -.348, .85), nu=24)
     if door: ball(.23, mat('#1b2638', .08), e, (0, -.32, .47), (1, .28, 1)); return e
 def laundromat():
     def fl(d, im):
@@ -54,7 +54,7 @@ def laundromat():
     W = [washer(x) for x in (-1.5, -.75, 0, .75, 1.5)]; box((3.9, .7, .05), mat('#e8703a', .4), None, (0, 1.2, .99)); 
     box((2.1, .1, .5), mat('#c81f55', .4), None, (0, 1.5, 2.45)); plane(2.0, .42, sign([('WASCHSALON', '#fff3c4', 1)], 2, .42, (0, 0, 0, 0)), None, (0, 1.44, 2.45)); 
     for k in range(17): 
-        for z in (2.17, 2.73): ball(.026, mat('#ffe9a0', .3, emit=5), None, (-1.0+k*.125, 1.44, z), nu=8)
+        for z in (2.17, 2.73): ball(.026, mat('#ffe9a0', .3, emit=5), None, (-1.0+k*.125, 1.44, z), nu=18)
     CO = ['#3f7fe0', '#f2a93c', '#e8285a', '#4fae3a', '#8a3fc0']
     box((3.6, .28, .04), mat('#f3efe6', .5), None, (0, 1.42, 1.62))
     for k in range(13): c = CO[k % 5]; x = -1.6+k*.27; box((.15, .1, .24), mat(c, .4), None, (x, 1.4, 1.76), bev=.025); cyl(.03, .05, mat('#ffffff', .4), None, (x+.03, 1.4, 1.905)); box((.11, .01, .1), mat('#ffffff', .5), None, (x, 1.345, 1.75))

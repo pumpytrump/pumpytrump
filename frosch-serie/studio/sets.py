@@ -17,9 +17,9 @@ def arena(hoop=True):
     def fl(d, im):
         for y in range(0, 1600, 25):
             for x in range(-(y*37 % 300), 1600, 300):
-                k = random.randint(-10, 10); d.rectangle([x, y, x+299, y+24], fill=(214+k, 150+k, 84+k, 255), outline=(176, 116, 62, 255))
-        w = '#fff6e4'; d.ellipse([500, 500, 1100, 1100], fill=PU, outline=w, width=12); d.ellipse([690, 690, 910, 910], fill=YE); d.line([(0, 800), (1600, 800)], fill=w, width=12); d.rectangle([60, 60, 1540, 1540], outline=w, width=12)
-    f = plane(14, 14, imgmat(paint(1600, 1600, fl), alpha=False, rough=.28), None, (0, 1, 0), (-math.pi/2, 0, 0))
+                k = random.randint(-10, 10); d.rectangle([x*4, y*4, x*4+1199, y*4+99], fill=(214+k, 150+k, 84+k, 255), outline=(176, 116, 62, 255), width=4)
+        w = '#fff6e4'; q = lambda *p: [4*v for v in p]; d.ellipse(q(500, 500, 1100, 1100), fill=PU, outline=w, width=48); d.ellipse(q(690, 690, 910, 910), fill=YE); d.line(q(0, 800, 1600, 800), fill=w, width=48); d.rectangle(q(60, 60, 1540, 1540), outline=w, width=48)
+    f = plane(14, 14, imgmat(paint(6400, 6400, fl, teil=2), alpha=False, rough=.28), None, (0, 1, 0), (-math.pi/2, 0, 0))
     T = [crowd_person(c, k) for c, k in [(PU, '#e9b08c'), (YE, '#8d5a3a'), ('#4fae3a', '#f0c4a4'), (PU, '#c98a62'), ('#f1ede2', '#e9b08c'), (YE, '#5f3a26'), ('#8655c9', '#f0c4a4')]]
     rows = [empty() for _ in range(3)]
     for r in range(8):

@@ -64,8 +64,8 @@ def ausrede(a, b):
 def suess(a, b):
     s, m, c = _room(); f = s['frog']; w = C['wasche']; f.pose((.2, .55, 0), 0)
     def u(T):
-        s['upd'](T); t = T-a; h = pop(T, a+.05, .35); sw = .03*math.sin(t*6); d = ease(T, w-.05, w+.3); f.pose((.24+sw, .5, 0), .1, lh=(-.42, -.12, .75), rh=(.42, -.05, .68), lean=(0, .04*math.sin(t*6)))
-        m.pose((lerp(-.55, -.22, h)+sw, .02, 0), lerp(1.0, .55, h), lh=(-.05, -.34 if False else .12, 1.18), rh=lerp((.32, .16, 1.22), (.34, -.12, 1.52), d), rdir=(.1, -.1, 1) if d > .5 else None, curl=(.3, .1+.5*d), lhint=(-1, -.3, 0), rhint=(1, -.3, 0), head=(0, .25*(1-d)+sw, -.15-.3*d), blink=(1-d)+blink(T, .2)*d, smile=1, mouth=talk(T, a, a+.6)+talk(T, w, b-.3), brow=.8)
+        s['upd'](T); t = T-a; h = ease(T, a+.02, a+.36); sw = .03*math.sin(t*6); d = ease(T, w-.05, w+.3); f.pose((.24+sw, .5, 0), .1, lh=(-.42, -.12, .75), rh=(.42, -.05, .68), lean=(0, .04*math.sin(t*6)))
+        m.pose((lerp(-.55, -.03, h)+sw, -.02, 0), lerp(.8, .55, h), lh=V(lerp((.20, -.03, 1.28), (-.25, -.11, .93), d))+V((0, -.16*math.sin(math.pi*d), 0)), rh=lerp((.40, -.06, 1.19), (.27, -.34, 1.50), d), ldir=lerp((.75, .1, .65), (.55, -.1, -.8), d), rdir=lerp((.35, -.1, .9), (.05, -.1, 1), d), curl=(.25, .25+.3*d), lhint=lerp((-.2, -1, -.6), (-1, -.1, 0), d), rhint=lerp((.5, -.6, -1), (.9, -.8, -.5), d), head=(0, .25*(1-d)+sw, -.15-.3*d), blink=(1-d)+blink(T, .2)*d, smile=1, mouth=talk(T, a, a+.6)+talk(T, w, b-.3), brow=.8)
         q = ease(T, a, b); c.set((.06, lerp(-2.3, -1.95, q), 1.4), (.05, .2, 1.28), 36)
     return u
 def salon(a, b):
@@ -80,24 +80,27 @@ def salon(a, b):
     return u
 def etikett(a, b):
     c = Cam(); g = C['dreissig']; mesh(*grid(lambda u, v: ((u-.5)*3.4, .06*math.sin(u*9+v*4)+.05*math.sin(v*11), (v-.5)*3.4), 60, 60, False), plush()); mesh(*grid(lambda u, v: ((u-.5)*3.4, -.05+.05*math.sin(u*9+v), .62+v*1.2), 60, 14, False), cloth('#6b2fb3')); mesh(*grid(lambda u, v: ((u-.5)*3.4, -.085+.05*math.sin(u*9), .56+v*.09), 60, 4, False), cloth('#ffc629'))
-    L = empty(None, (0, -.12, .55)); L.rotation_mode = 'XYZ'; n = 14
+    L = empty(None, (0, -.185, .55)); L.rotation_mode = 'XYZ'; n = 14
     def art(d, im):
-        K = '#2a2440'; d.rectangle([0, 0, 700, 980], fill='#fbf7ec'); d.rectangle([22, 22, 678, 958], outline='#c81f55', width=8); d.text((350, 100), 'FROSCH, KÖNIGLICH', font=font(62), fill='#c81f55', anchor='mm'); d.text((350, 165), 'GRÖSSE: 1,97 m', font=font(48, 'Bold'), fill=K, anchor='mm')
-        w = 18; d.line([(110, 330), (165, 640), (535, 640), (590, 330)], fill=K, width=w, joint='curve'); pts = [(110+480*i/40, 360+16*math.sin(i*.95)) for i in range(41)]; d.line(pts, fill=K, width=w, joint='curve'); d.text((350, 505), '30°', font=font(210), fill='#1f6fd6', anchor='mm')
-        d.text((350, 735), 'NICHT HEISSER!', font=font(82), fill='#e3173c', anchor='mm'); d.text((350, 815), 'WIRKLICH NICHT.', font=font(56, 'Bold'), fill=K, anchor='mm'); d.text((350, 895), '100 % KÄSE-FREI (EIGENTLICH)', font=font(38, 'Bold'), fill='#7a748c', anchor='mm')
-    M = imgmat(paint(700, 980, art), alpha=False, rough=.8); o = mesh(*grid(lambda u, v: ((u-.5)*.62, -.035*math.sin(v*3.1), -.868*(1-v)), 10, n, False), M, L); uv = o.data.uv_layers.new()
+        K = '#2a2440'; q = lambda *p: [2*x for x in p]; T = lambda x, y, t, g, c, w='Black': d.text((2*x, 2*y), t, font=font(2*g, w), fill=c, anchor='mm')
+        def L2(p, w):   # runde Ecken und Enden
+            p = [(2*x, 2*y) for x, y in p]; d.line(p, fill=K, width=2*w, joint='curve'); [d.ellipse([x-w, y-w, x+w, y+w], fill=K) for x, y in p]
+        d.rectangle(q(0, 0, 700, 980), fill='#fbf7ec'); d.rectangle(q(22, 22, 678, 958), outline='#c81f55', width=16); T(350, 100, 'FROSCH, KÖNIGLICH', 62, '#c81f55'); T(350, 165, 'GRÖSSE: 1,97 m', 48, K, 'Bold')
+        L2([(110, 330), (165, 640), (535, 640), (590, 330)], 18); L2([(121+458*i/80, 360+16*math.sin(i*.475)) for i in range(81)], 18); T(350, 505, '30°', 210, '#1f6fd6')
+        T(350, 735, 'NICHT HEISSER!', 82, '#e3173c'); T(350, 815, 'WIRKLICH NICHT.', 56, K, 'Bold'); T(350, 895, '100 % KÄSE-FREI (EIGENTLICH)', 38, '#7a748c', 'Bold')
+    M = imgmat(paint(1400, 1960, art), alpha=False, rough=.8); o = mesh(*grid(lambda u, v: ((u-.5)*.62, -.035*math.sin(v*3.1), -.868*(1-v)), 10, n, False), M, L); uv = o.data.uv_layers.new()
     for p in o.data.polygons:
         for li in p.loop_indices: i = o.data.loops[li].vertex_index; uv.data[li].uv = ((i % 11)/10, (i//11)/n)
     for x in (-.24, -.08, .08, .24): rod((x-.03, -.012, -.02), (x+.03, -.012, -.02), .006, mat('#c81f55', .6), L)
     hd = Hand(empty(), skin(MI['skinc']), 2.6, mat(YE, .3)); arm = caps(.075, .06, 1.0, cloth('#6b2fb3'), None)
     world('#e6eef6', .5); light((-1.2, -2.2, 1.8), (0, 0, .1), 70, 1, '#fff0d8'); light((1.4, -1.6, .2), (0, 0, 0), 18, 1, '#cfe0ff')
     def u(T):
-        k = ease(T, g-.15, g+.2); L.rotation_euler = (.04*math.sin(T*2.4), .03*math.sin(T*1.7), 0); h = V((lerp(.62, .30, ease(T, a, a+.35)), -.24, lerp(-.62, -.42, ease(T, a, a+.35))+.01*math.sin(T*3))); aim(arm, h+(V((1.15, -.55, -1.25))-h).normalized()*.98, h); hd.set(h, (-.75, .05, .7), .35, 0, -1)
+        k = ease(T, g-.15, g+.2); L.rotation_euler = (.04*math.sin(T*2.4), .03*math.sin(T*1.7), 0); h = V((lerp(.62, .30, ease(T, a, a+.35)), -.29, lerp(-.62, -.42, ease(T, a, a+.35))+.01*math.sin(T*3))); aim(arm, h+(V((1.15, -.55, -1.25))-h).normalized()*.98, h); hd.set(h, (-.75, .05, .7), .35, 0, -1)
         c.set((lerp(.05, .0, k), lerp(-2.0, -1.35, k), lerp(.10, .14, k)), (0, 0, lerp(-.10, -.02, k)), 38)
     return u
 def neunzig(a, b):
     c = Cam(); box((3, .3, 3), mat('#f3f1ec', .3), None, (0, .15, 0), bev=.03); box((1.5, .05, 1.25), mat('#33415c', .4), None, (0, -.02, .12), bev=.03); torus(.72, .06, mat('#c9ccd4', .2, metal=.8), None, (0, -.02, -1.35)); D = empty(None, (0, -.05, .02)); N = [(30, -2.2, '#7cc8ff'), (40, -1.35, '#7dff6a'), (60, -.5, '#ffd23c'), (90, .75, '#ff5a4a')]
-    cyl(.27, .09, mat('#f7f4ec', .3), D, (0, -.045, 0), (math.pi/2, 0, 0)); box((.09, .07, .5), mat('#dfdcd2', .3), D, (0, -.115, 0), bev=.02); box((.025, .02, .14), mat('#e3173c', .4), D, (0, -.155, .16), bev=.004)
+    cyl(.27, .09, mat('#f7f4ec', .3), D, (0, -.045, 0), (math.pi/2, 0, 0), nu=96); box((.09, .07, .5), mat('#dfdcd2', .3), D, (0, -.115, 0), bev=.02); box((.025, .02, .14), mat('#e3173c', .4), D, (0, -.155, .16), bev=.004)
     for v, an, col in N: plane(.26, .16, sign([(f'{v}°', col, 1)], .26, .16, (0, 0, 0, 0)), None, (.47*math.sin(an), -.052, .02+.47*math.cos(an)))
     plane(.7, .14, sign([('TEMPERATUR', '#ffffff', 1)], .7, .14, (0, 0, 0, 0)), None, (0, -.052, .665)); LM = [ball(.03, mat('#ff2a1a', .3, emit=7), None, (x, -.06, -.40), nu=12) for x in (-.24, -.08, .08, .24)]
     hd = Hand(empty(), skin(MI['skinc']), 2.7, mat(YE, .3)); arm = caps(.085, .07, 1.1, cloth('#6b2fb3'), None); S = [ball(.07, mat('#ffffff', .9), nu=12) for _ in range(8)]
