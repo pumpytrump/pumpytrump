@@ -138,7 +138,7 @@ def bus(a, b):
         z = ease(T, a, n-.3); c.set(lerp(lerp((.6, -1.1, 1.3), (.62, -.75, 1.25), z), (.0, -2.75, 1.42), k), lerp((.72, 1.5, 1.05), (-.10, 1.5, 1.08), k), 33)
     return u
 def zuspaet(a, b):
-    W = laundromat(); m = Human('mila', **MI); f = tiny(.21); c = Cam(); g = C['eingelaufen']; t0, H = frogman(); ball(.225, mat('#0c121c', .7), None, (0, .855, .47), (1, .05, 1)); ST = [ball(.1, mat('#ffffff', .95), nu=14) for _ in range(9)]; dr = empty(None, (-.24, .82, .47)); torus(.23, .03, mat('#c9ccd4', .2, metal=.8), dr, (.24, 0, 0)); ball(.2, mat('#5f7a9a', .1), dr, (.24, 0, 0), (1, .2, 1)); dr.rotation_euler = (0, 0, -1.9)
+    W = laundromat(); m = Human('mila', **MI); f = tiny(.21); c = Cam(); g = C['eingelaufen']; t0, H = frogman(); peel(H, (-.05, -.04, .50), 1.25); ball(.225, mat('#0c121c', .7), None, (0, .855, .47), (1, .05, 1)); ST = [ball(.1, mat('#ffffff', .95), nu=14) for _ in range(9)]; dr = empty(None, (-.24, .82, .47)); torus(.23, .03, mat('#c9ccd4', .2, metal=.8), dr, (.24, 0, 0)); ball(.2, mat('#5f7a9a', .1), dr, (.24, 0, 0), (1, .2, 1)); dr.rotation_euler = (0, 0, -1.9)
     def u(T):
         t = T-a; k = ease(T, g-.35, g+.05); sl = ease(t, 0, .55); w = t*19; run = 1-sl
         t0.pose((lerp(2.0, .80, sl), .25, .05*abs(math.cos(w))*run), lerp(-1.3, -.55, sl), lh=(-.30, -.30*math.sin(w)*run-.08, 1.1-.1*sl), rh=(.30, .3*math.sin(w)*run-.08, 1.1-.1*sl), lf=(-.12, .3*math.sin(w)*run, .04+.15*max(0, math.cos(w))*run), rf=(.12, -.3*math.sin(w)*run, .04+.15*max(0, -math.cos(w))*run), curl=(.5, .5)); H.rotation_euler = (.12*sl+.05*math.sin(t*15)*sl, 0, .2)
@@ -174,13 +174,14 @@ def daheim(a, b):
         f.root.location = root+V(hx)+V((0, -.03, -.25)); f.pose(None, None, lh=(-.52, -.04, 1.22), rh=(.52, -.04, 1.22)); f.root.rotation_euler = (0, .05*math.sin(T*4), 0); z = ease(T, a, b); c.set((.1, lerp(-2.2, -1.75, z), 1.4), (.1, .1, lerp(1.18, 1.27, z)), 36)
     return u
 def splitL(a, b):
-    s = apartment(False); t0 = Human('torben', **TO); f = tiny(.21); c = Cam(); A = [caps(.025, .02, 1, plush(), None) for _ in range(2)]
+    s = apartment(False); t0 = Human('torben', **TO); f = tiny(.21); c = Cam(); A = [caps(.023, .017, 1, plush(), None) for _ in range(2)]
     [vis(q, False) for g in f.arms for q in (g.a, g.b)]; [vis(g.h, False) for g in f.arms]; HB = [ball(.03, mat('#b8d957', .9, .6, 60)) for _ in range(2)]; vis(t0.karte, False)
     def u(T):
-        s['upd'](T); p = .5+.5*math.sin(T*4.5); st = ease(p, .1, .9); r = lerp(.15, .315, st); root = V((-.18, .1, 0)); y, z = -.36, 1.17
-        t0.pose(root, 0, lean=(0, .03*math.sin(T*2)), lh=(-r, y, z), rh=(r, y, z), ldir=(.8, -.1, .5), rdir=(-.8, -.1, .5), curl=(.9, .9), head=(.1, .05*math.sin(T*4.5), .02*math.sin(T*50)*st), look=(0, -.35), brow=.2-.3*st, browtilt=-.35*st, blink=.45*st, mouth=.12+.3*st, smile=.5*st)
-        w = 1+.65*st; f.root.scale = (.21*w, .21, .21*(1-.12*st)); f.root.location = root+V((0, y-.02, z-.235)); f.pose(None, 0)
-        for i, (o, h) in enumerate(zip(A, HB)): g = (-1, 1)[i]; p0 = root+V((g*.055*w, y-.02, z+.01)); p1 = root+V((g*(r+.0), y-.03, z+.03)); d = p1-p0; aim(o, p0, p1); o.scale = (1, 1, d.length); h.location = p1+V((g*.02, 0, 0))
+        s['upd'](T); p = .5+.5*math.sin(T*4.5); st = ease(p, .1, .9); r = lerp(.14, .255, st); root = V((-.18, .1, 0)); y, z = -.36, 1.17; hy, hz = -.345, 1.20   # Handgelenk hinter dem Aermel, Faust greift von hinten darueber
+        le = .018*math.sin(T*2); M = Euler((0, le, 0)).to_matrix(); W = lambda *q: root+M @ V(q)   # das Kostuem schwankt mit Torben mit
+        t0.pose(root, 0, lean=(0, le), lh=(-r, hy, hz), rh=(r, hy, hz), ldir=(0, -1, .05), rdir=(0, -1, .05), curl=(.9, .9), head=(.1, .05*math.sin(T*4.5), .02*math.sin(T*50)*st), look=(0, -.35), brow=.2-.3*st, browtilt=-.35*st, blink=.45*st, mouth=.12+.3*st, smile=.5*st)
+        w = 1+.65*st; f.root.scale = (.21*w, .21, .21*(1-.12*st)); f.pose(None, 0); f.root.location = W(0, y-.02, z-.235); f.root.rotation_euler = (0, le, 0)
+        for i, (o, h) in enumerate(zip(A, HB)): g = (-1, 1)[i]; p0 = W(g*.055*w, y-.02, z+.01); p1 = W(g*(r+.05), hy-.055, hz-.032); aim(o, p0, p1); o.scale = (1, 1, (p1-p0).length); h.location = W(g*(r+.07), hy-.055, hz-.032)
         c.set((-.185, -2.55, 1.35), (-.185, .1, 1.17), 33)
     return u
 def splitR(a, b):

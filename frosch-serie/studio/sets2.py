@@ -113,5 +113,5 @@ def bus():
     P = []
     for sx in (-1, 1):
         for k in range(8):
-            e = empty(None); b = box((.05, .5, random.uniform(.5, 1.3)), mat(['#8fbf7a', '#e8a05a', '#c96a7a', '#7aa6d8'][k % 4], .8, emit=.3), e, (sx*2.3, 0, 1.1)); P.append((e, k*1.0))
+            e = empty(None); b = box((.05, .5, random.uniform(.5, 1.3)), mat(['#8fbf7a', '#e8a05a', '#c96a7a', '#7aa6d8'][k % 4], .8, emit=.3), e, (sx*2.3, 0, 1.1)); b.visible_camera = False; P.append((e, k*1.0))   # nur Lichtwechsel; direkt sichtbar waere es ein Aufblitzen am Bildrand
     world('#dfe9f2', .55); light((0, -2.6, 2.3), (0, 1.5, 1), 90, 1.2, '#fff0d8'); light((-.9, .6, 2.35), (.2, 1.7, .9), 30, .8, '#ffffff'); return P
