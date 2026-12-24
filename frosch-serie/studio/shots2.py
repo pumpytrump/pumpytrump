@@ -124,7 +124,7 @@ def rennt(a, b):
 def _sit(h, x, y, yaw=0, lean=0, **k): h.pose((x, y, -.27), yaw, lean=(0, lean), lf=(-.09, -.40, .33), rf=(.09, -.40, .33), lknee=(0, -.4, 1), rknee=(0, -.4, 1), **k)
 def bus(a, b):
     import sets2; P = sets2.bus(); t0, H = frogman(); c = Cam(); peel(H, (-.05, -.04, .50), 1.25); n = C['niemand']; G = stinks(None, 4); X = []
-    for i, (sk, hr, tp) in enumerate((('#f0c4a4', '#8d8778', '#3f7fe0'), ('#6b412b', '#17100e', '#e8a05a'), ('#e9b08c', '#a34a20', '#4fae3a'), ('#d8a07a', '#20140f', '#e8508a'))): X.append(Human('extra', sk, hr, top=tp, trim='#f2efe8'))
+    for i, (sk, hr, tp) in enumerate((('#f0c4a4', '#8d8778', '#3f7fe0'), ('#6b412b', '#17100e', '#e8a05a'), ('#e9b08c', '#a34a20', '#4fae3a'), ('#d8a07a', '#20140f', '#e8508a'))): X.append(Human('extra', sk, hr, top=tp, trim='#f2efe8', logo=False))   # Fremde ohne Teamzeichen
     pos = [(-.96, 1.5, 0, .02), (-.56, 1.46, 0, -.06), (-1.22, .95, .3, .05), (-.24, .98, .2, -.10)]
     def u(T):
         bp = .012*abs(math.sin(T*11))+.02*max(0, math.sin(T*3.1))**8; k = ease(T, n-.3, n+.15)

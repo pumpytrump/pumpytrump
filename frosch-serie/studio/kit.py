@@ -234,7 +234,7 @@ class Hand:
 
 class Human:
     """hx: colours; style 'mila' | 'torben' | 'extra'"""
-    def __init__(s, style, skinc='#e9b08c', hair='#2b1a14', parent=None, top='#6b2fb3', trim='#ffc629'):
+    def __init__(s, style, skinc='#e9b08c', hair='#2b1a14', parent=None, top='#6b2fb3', trim='#ffc629', logo=True):
         s.style = style; fem = style != 'torben'; s.root = R = empty(parent); s.t = 0
         sk = skin(skinc); s.sk = sk; TOP = cloth(top); TR = cloth(trim); WH = cloth('#f2efe8'); s.fem = fem
         s.hipz = .84 if fem else .78
@@ -248,7 +248,7 @@ class Human:
             def v(d, im):
                 d.line([(20, 10), (200, 250), (380, 10)], fill='#ffc629', width=34)
                 d.text((200, 330), 'M', font=font(120), fill='#ffc629', anchor='mm')
-            wrapdecal(None, .17, .17, f, .72, imgmat(paint(400, 400, v)), R, 1.15)
+            if logo: wrapdecal(None, .17, .17, f, .72, imgmat(paint(400, 400, v)), R, 1.15)
             legm = cloth('#2d1650'); shoe = WH; armm = TOP; r = (.066, .046, .034); rl = (.036, .029, .023); sx = .125; s.L = (.40, .40, .25, .235)
         else:
             SH = cloth('#e8913a'); prof = [(.74, .12), (.82, .15), (.92, .165), (1.02, .15), (1.12, .13), (1.2, .125), (1.26, .09), (1.285, .055)]
