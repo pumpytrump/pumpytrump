@@ -17,13 +17,13 @@ def alley(window=True):
     cyl(.055, 8, mat('#6f8f9c', .4, metal=.5), None, (1.45, .38, 3.5)); box((3.95, .16, .14), WH, None, (0, .44, 2.75))
     box((8, 7, .1), mat('#5d5a66', .7, .3, 7, '#4b4955'), None, (0, -2.6, -.05)); plane(1.0, .5, sign('HINTERHOF 7', 1, .5, '#2f6fb5', '#ffffff', border='#ffffff'), None, (-1.15, .44, 1.95))
     world('#a9c4e8', .6); light((-2.5, -3.8, 5), (0, .2, 1.6), 330, 1.4, '#ffe9c8'); light((2.2, -2.5, 2.4), (0, 0, 1), 60, 1, '#bcd0ff')
-def dumpster(schild=.66):
+def dumpster(schild=.66, sg=1):
     e = empty(None, (0, -.5, 0)); G = mat('#2f8a5a', .5, .15, 5, '#28784e'); w, d, h = 2.1, 1.0, 1.12; DG = mat('#1f5f3e', .6)
     box((w, .06, h), G, e, (0, -d/2, h/2+.1)); box((w, .06, h), G, e, (0, d/2, h/2+.1)); box((w, d, .06), G, e, (0, 0, .13))
     for i in (-1, 1): box((.06, d, h), G, e, (i*w/2, 0, h/2+.1)); box((.12, .12, .2), mat('#26262c', .5), e, (i*.8, -.35, .06)); box((.1, .25, .12), DG, e, (i*(w/2+.06), 0, .85))
     for x in (-.8, -.4, 0, .4, .8): box((.07, .05, h-.1), DG, e, (x, -d/2-.045, h/2+.1))
     box((w+.1, .1, .09), DG, e, (0, -d/2-.01, h+.1)); box((w+.1, .1, .09), DG, e, (0, d/2, h+.1)); [box((.1, d, .09), DG, e, (i*w/2, 0, h+.1)) for i in (-1, 1)]
-    plane(.95, .42, sign([('KÄSEREI', '#ffe14a', 1), ('SCHMIDT', '#ffffff', .7)], .95, .42, '#1f5f3e', border='#ffe14a'), e, (0, -d/2-.075, schild))
+    plane(.95*sg, .42*sg, sign([('KÄSEREI', '#ffe14a', 1), ('SCHMIDT', '#ffffff', .7)], .95, .42, '#1f5f3e', border='#ffe14a'), e, (0, -d/2-.075, schild))
     l = box((w, .9, .05), DG, e, (0, d/2+.02, h+.55), (1.35, 0, 0)); random.seed(8); CO = ['#2b2833', '#33303d', '#f1ede2', '#c99a63', '#24222b']
     for k in range(26): ball(random.uniform(.14, .22), mat(random.choice(CO), .45, .5, 9), e, (random.uniform(-.86, .86), random.uniform(-.3, .32), random.uniform(.82, .95)), (1, 1, .75), nu=14)
     for x, y, r in ((-.72, -.25, .5), (.75, -.2, -.6), (.45, .25, .2)): cheese(e, (x, y, 1.10), r)

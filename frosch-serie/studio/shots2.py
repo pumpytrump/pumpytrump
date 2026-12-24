@@ -26,7 +26,7 @@ def sprung(a, b):
     return u
 def stinks(parent, n=4): return [tube([(0, 0, 0), (.03, 0, .09), (-.03, 0, .18), (.01, 0, .27)], [.004, .009, .009, .003], mat('#a6c93a', .6, emit=.5), parent, 8) for _ in range(n)]
 def muell(a, b):
-    alley(False); dumpster(.36); t0, H = frogman(); c = Cam(); peel(H, (-.05, -.04, .50), 1.25); G = stinks(None, 5); up = a+.75; st = C['stinkt']; F = [empty(), empty()]; W = [fly(q) for q in F]; random.seed(4)
+    alley(False); dumpster(.31, .9); t0, H = frogman(); c = Cam(); peel(H, (-.05, -.04, .50), 1.25); G = stinks(None, 5); up = a+.75; st = C['stinkt']; F = [empty(), empty()]; W = [fly(q) for q in F]; random.seed(4)
     D = [(ball(random.uniform(.06, .12), mat(random.choice(['#2b2833', '#f1ede2', '#c99a63', '#e8551a']), .6, .5, 9), nu=12) if i % 3 else cheese(None, (0, 0, 0)), random.uniform(-1.5, 1.5), random.uniform(2.6, 4.2), random.uniform(-9, 9)) for i in range(14)]
     def u(T):
         t = T-a; root = V((-.02, -.45, lerp(-1.0, .26, pop(T, up, .3)))); w = math.sin(T*3); s = ease(T, st-.05, st+.35)
@@ -96,7 +96,7 @@ def etikett(a, b):
     world('#e6eef6', .5); light((-1.2, -2.2, 1.8), (0, 0, .1), 70, 1, '#fff0d8'); light((1.4, -1.6, .2), (0, 0, 0), 18, 1, '#cfe0ff')
     def u(T):
         k = ease(T, g-.15, g+.2); L.rotation_euler = (.04*math.sin(T*2.4), .03*math.sin(T*1.7), 0); h = V((lerp(.62, .30, ease(T, a, a+.35)), -.29, lerp(-.62, -.42, ease(T, a, a+.35))+.01*math.sin(T*3))); aim(arm, h+(V((1.15, -.55, -1.25))-h).normalized()*.98, h); hd.set(h, (-.75, .05, .7), .35, 0, -1)
-        c.set((lerp(.05, .0, k), lerp(-2.0, -1.35, k), lerp(.10, .14, k)), (0, 0, lerp(-.10, -.02, k)), 38)
+        c.set((lerp(.05, .0, k), lerp(-2.04, -1.88, k), .10), (0, 0, lerp(-.03, .0, k)), 38)   # Text bleibt zwischen Anzeigen und Untertitel lesbar
     return u
 def neunzig(a, b):
     c = Cam(); box((3, .3, 3), mat('#f3f1ec', .3), None, (0, .15, 0), bev=.03); box((1.5, .05, 1.25), mat('#33415c', .4), None, (0, -.02, .12), bev=.03); torus(.72, .06, mat('#c9ccd4', .2, metal=.8), None, (0, -.02, -1.35)); D = empty(None, (0, -.05, .02)); N = [(30, -2.2, '#7cc8ff'), (40, -1.35, '#7dff6a'), (60, -.5, '#ffd23c'), (90, .75, '#ff5a4a')]
