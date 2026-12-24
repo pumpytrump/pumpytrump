@@ -4,7 +4,7 @@ CHUNKS = [
 ('grosser','GROSSER?','','r','m'),('kaese','HIER RIECHT ES NACH KÄSE!','','r','m'),
 ('nurkostuem','MILA FINDET','NUR DAS KOSTÜM','y','n'),('ohne','','OHNE KOPF!','r','n'),
 ('wokopf','WO IST DEIN KOPF?','','r','m'),('ausrede','TORBEN BRAUCHT','EINE AUSREDE','y','n'),('sofort','','SOFORT','r','n'),
-('reinigung','DER IST IN DER REINIGUNG.','','b','f'),('suess','SÜSS!','','r','m'),('wasche','DANN WASCHE ICH DEN REST!','','r','m'),
+('reinigung','DER KOPF IST IN DER REINIGUNG.','','b','f'),('suess','SÜSS!','','r','m'),('wasche','DANN WASCHE ICH DEN REST!','','r','m'),
 ('salon','SIE BRINGT DEN FROSCH','IN DEN WASCHSALON','b','n'),('etikett','AUF DEM ETIKETT STEHT:','','w','n'),('dreissig','','DREISSIG GRAD','b','n'),('neunzig','MILA WÄHLT','NEUNZIG','r','n'),
 ('rennt','TORBEN RENNT','HINTERHER','y','n'),('bus','ER NIMMT','DEN BUS','y','n'),('froschkopf','MIT','FROSCHKOPF','g','n'),('niemand','NIEMAND SETZT SICH','NEBEN IHN','r','n'),
 ('zuspaet','ER KOMMT','ZU SPÄT','r','n'),('eingelaufen','DER FROSCH IST','EINGELAUFEN','y','n'),('hamster','ER PASST JETZT','EINEM HAMSTER','g','n'),('spiel','UND MORGEN IST','DAS GROSSE SPIEL','r','n'),
