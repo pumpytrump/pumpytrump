@@ -1,0 +1,17 @@
+"""python render.py <shot> still <out.png> [frac] | python render.py <shot> anim <outdir> <fps>"""
+import sys, time; sys.path.insert(0, __file__.rsplit('/', 1)[0])
+from shots import *
+name, mode, out = sys.argv[1:4]; arg = float(sys.argv[4]) if len(sys.argv) > 4 else .6
+reset(); a, b = span(name); up = globals()[name](a, b); S = bpy.context.scene; R = S.render
+R.engine = 'CYCLES'; Y = S.cycles; Y.device = 'CPU'; Y.samples = int(os.environ.get('SPP', 10)); Y.use_denoising = True; Y.denoiser = 'OPENIMAGEDENOISE'; Y.max_bounces = 3; Y.diffuse_bounces = 2; Y.glossy_bounces = 2; Y.transparent_max_bounces = 6; Y.use_adaptive_sampling = True; Y.caustics_reflective = Y.caustics_refractive = False; Y.sample_clamp_indirect = 4
+R.use_persistent_data = True; R.threads_mode = 'FIXED'; R.threads = int(os.environ.get('THR', 4)); sc = float(os.environ.get('RES', 540))/540
+R.resolution_x = int((300 if name.startswith('split') else 540)*sc); R.resolution_y = int(960*sc); S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'; S.view_settings.exposure = .25
+R.image_settings.file_format = 'PNG' if mode == 'still' else 'JPEG'; R.image_settings.quality = 96
+def shoot(T, p): up(T); R.filepath = p; bpy.ops.render.render(write_still=True)
+if mode == 'still': t = time.time(); shoot(a+(b-a)*arg, out); print('STILL', name, round(time.time()-t, 1), flush=True)
+else:
+    fps = int(arg); os.makedirs(out, exist_ok=True); i0, i1 = round(a*fps), round(b*fps)
+    for i in range(i0, i1):
+        p = f'{out}/{i:05d}.jpg'
+        if not os.path.exists(p): shoot(i/fps, p)
+    print('DONE', name, i1-i0, flush=True)
