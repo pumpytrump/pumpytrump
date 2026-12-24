@@ -79,10 +79,11 @@ def panik(a, b):
         f.pose((sh, 0, 0), 0); f.head.location = (sh, .05*k, 1.36+.25*k); f.head.rotation_euler = (-.22*k, 0, 0)
         lx = math.sin(T*7)*.5 if T > p-.2 else 0; w = ease(k, .1, .8); t0.pose((sh, lerp(0, -.085, w), lerp(.055, -.09, w)), 0, look=(lx, .1), brow=1.2, browtilt=.35, blink=0 if T > p-.4 else .3, mouth=.2)
         for q in t0.eyes: q[1].rotation_euler = (-1.0*ease(T, p-.4, p), 0, 0)
-        for i, d in enumerate(sw): s = (T*.7+i*.37) % 1; d.location = ((-1)**i*(.03+.018*i), -.146, .30-.12*s); d.scale = (1, .6, 1.5)
+        for i, d in enumerate(sw): s = (T*.7+i*.37) % 1; d.location = ((-1)**i*(.03+.018*i), -.146, .30-.12*s); g = sanft(s); d.scale = (g, .6*g, 1.5*g)
         h = V((-.33, -.30, 1.42+.25*k)); aim(arm, (-.62, -.55, .8+.25*k), h); hd.set(h, (.5, .15, 1), .5, .4)
         q = ease(t, 0, b-a); c.set((.0, lerp(-2.2, -1.65, q), 1.42), (0, 0, lerp(1.6, 1.53, q)), 40)
     u.vorne = lambda T: (f.head, t0.head) if T > a+.5 else None
+    u.sw = sw
     return u
 def saison(a, b):
     bob = arena(); c = Cam(); f = Frog(); m = Human('mila', **MI); p = C['perfekt']
@@ -245,8 +246,9 @@ def innen(a, b):
     def u(T):
         t = T-a; k = pop(t, .1, .25); t0.pose((.006*math.sin(T*50), 0, 0), 0, look=(.35*math.sin(t*9), .05), brow=1.3, browtilt=.4, mouth=talk(T, a+.05, b-.15)+.25, head=(0, .04*math.sin(T*18), 0))
         for q in t0.eyes: q[1].rotation_euler = (-1.0, 0, 0)
-        for i, d in enumerate(sw): s = (T*.8+i*.31) % 1; x = (-1)**i*(.02+.014*i); d.location = (x, -.14*math.sqrt(max(.1, 1-(x/.16)**2))-.004, .30-.2*s); d.scale = (1, .6, 1.5)
+        for i, d in enumerate(sw): s = (T*.8+i*.31) % 1; x = (-1)**i*(.02+.014*i); d.location = (x, -.14*math.sqrt(max(.1, 1-(x/.16)**2))-.004, .30-.2*s); g = sanft(s); d.scale = (g, .6*g, 1.5*g)
         c.set((0, -.98+.05*k, 1.49), (0, 0, 1.5), 40)
+    u.sw = sw
     return u
 def werwar(a, b):
     s, t0, c = _flat(); s['frog'].head.location.z = -9; e = empty(); device(e); H = _headgear(t0); [setattr(o, 'hide_render', True) for o in [t0.head]+list(t0.head.children_recursive)]; H.location = (0, 0, 1.27); f = C['finden']; w = C['wastun']

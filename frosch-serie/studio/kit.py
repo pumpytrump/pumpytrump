@@ -194,6 +194,7 @@ class Cam:
         s.o.location = loc; q = (V(tgt)-V(loc)).to_track_quat('-Z', 'Y')
         s.o.rotation_quaternion = q @ Euler((0, 0, roll)).to_quaternion()
         if lens: s.d.lens = lens
+def sanft(p, r=.12, e=1): return max(.001, min(1, p/r, (e-p)/r))   # Teilchen wachsen weich an und verschwinden weich
 def ease(t, a=0, b=1):
     x = max(0, min(1, (t-a)/(b-a))) if b != a else float(t >= a); return x*x*(3-2*x)
 def lerp(a, b, k):

@@ -26,7 +26,7 @@ def sprung(a, b):
     return u
 def stinks(parent, n=4): return [tube([(0, 0, 0), (.03, 0, .09), (-.03, 0, .18), (.01, 0, .27)], [.004, .009, .009, .003], mat('#a6c93a', .6, emit=.5), parent, 8) for _ in range(n)]
 def muell(a, b):
-    alley(False); dumpster(); t0, H = frogman(); c = Cam(); peel(H, (-.05, -.04, .50), 1.25); G = stinks(None, 5); up = a+.75; st = C['stinkt']; F = [empty(), empty()]; W = [fly(q) for q in F]; random.seed(4)
+    alley(False); dumpster(.36); t0, H = frogman(); c = Cam(); peel(H, (-.05, -.04, .50), 1.25); G = stinks(None, 5); up = a+.75; st = C['stinkt']; F = [empty(), empty()]; W = [fly(q) for q in F]; random.seed(4)
     D = [(ball(random.uniform(.06, .12), mat(random.choice(['#2b2833', '#f1ede2', '#c99a63', '#e8551a']), .6, .5, 9), nu=12) if i % 3 else cheese(None, (0, 0, 0)), random.uniform(-1.5, 1.5), random.uniform(2.6, 4.2), random.uniform(-9, 9)) for i in range(14)]
     def u(T):
         t = T-a; root = V((-.02, -.45, lerp(-1.0, .26, pop(T, up, .3)))); w = math.sin(T*3); s = ease(T, st-.05, st+.35)
@@ -118,7 +118,7 @@ def rennt(a, b):
         for e, x0 in S: e.location.x = 6-((x0+t*4.6+6) % 12.25)
         for i, q in enumerate(L): q.location.x = 6-((i*1.6+t*4.6) % 12.8)
         t0.pose((.05, -.35, .05+.09*abs(co)), 1.32, lean=(0, 0), lh=(-.30, -.32*s-.05, 1.12+.12*s), rh=(.30, .32*s-.05, 1.12-.12*s), curl=(.8, .8), lf=(-.09, .42*s, .05+.24*max(0, co)), rf=(.09, -.42*s, .05+.24*max(0, -co)), lknee=(0, -1, .1), rknee=(0, -1, .1)); H.rotation_euler = (.10+.06*co, .06*s, -.5)
-        for i, q in enumerate(P): p = (t*1.8+i/7) % 1; q.location = (-.35-1.2*p, -.35+.1*math.sin(i*2), .07+.3*p); q.scale = (.4+1.2*p*(1-p)*2,)*3; vis(q, p < .8)
+        for i, q in enumerate(P): p = (t*1.8+i/7) % 1; q.location = (-.35-1.2*p, -.35+.1*math.sin(i*2), .07+.3*p); q.scale = ((.4+1.2*p*(1-p)*2)*sanft(p, .15, .8),)*3; vis(q, p < .8)
         c.set((.35+.02*s, -4.3, 1.35), (.05, 0, 1.12), 36)
     return u
 def _sit(h, x, y, yaw=0, lean=0, **k): h.pose((x, y, -.27), yaw, lean=(0, lean), lf=(-.09, -.40, .33), rf=(.09, -.40, .33), lknee=(0, -.4, 1), rknee=(0, -.4, 1), **k)
@@ -191,6 +191,6 @@ def splitR(a, b):
     def u(T):
         s['upd'](T); w = math.sin(T*6); root = V((.02, .15, 0)); h = V((.235, -.20, 1.33+.06*w)); g.pose(root, 0, rh=h, lh=(-.32, -.15, 1.12+.03*math.sin(T*3)), ldir=(-.4, -.4, .6), rdir=(-.5, .0, .85), curl=(.15, .8), rhint=(1, .1, -.3), head=(-.03, -.12+.05*w, .1), look=(.35, .1), brow=.9, browtilt=.3, mouth=.18, smile=.35, blink=blink(T, .6))
         br.location = root+h+V((-.03, -.045, .04)); br.rotation_euler = (0, -.62, 0)
-        for i, q in enumerate(DR): p = (T*.9+i*.2) % 1; q.location = root+V((.17+.02*i, -.24, 1.3-1.25*p*p)); q.scale = (.8, .8, 1.3); vis(q, p < .95)
+        for i, q in enumerate(DR): p = (T*.9+i*.2) % 1; q.location = root+V((.17+.02*i, -.24, 1.3-1.25*p*p)); g = sanft(p, .1, 2); q.scale = (.8*g, .8*g, 1.3*g); vis(q, p < .95)
         c.set((.05, -2.35, 1.35), (.05, .1, 1.16), 33)
     return u

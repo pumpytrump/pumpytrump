@@ -99,12 +99,11 @@ def base(T):
 def frame(n):
     T = n/FPS; im = base(T)
     k = max(j for j, c in enumerate(CAP) if c[0] <= T+.02); t = T-CAP[k][0]; put(im, CI[k], W/2, HOEHE.get(CAP[k][2] or CAP[k][1], 1330), pop(t+.06), 0)
-    y = 180
+    overlay(im, T); y = 180   # Anzeigen liegen immer ganz oben
     for r in hud(T):
         x = 42
         for p in r: im.paste(p, (x, y), p); x += p.width+14
         y += 66
-    overlay(im, T)
     return im
 # ---------- sound ----------
 N = int(END*SR); rng = np.random.default_rng(1)
