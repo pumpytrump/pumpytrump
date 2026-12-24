@@ -25,9 +25,10 @@ Cheer-Captain Mila (22) liebt Quaki, das Frosch-Maskottchen. Darin steckt Torben
 ## Neue Folge bauen
 1. `folgeN/script.py` (Untertitel und Cues) schreiben, Stimme als `stimme.mp3` aufnehmen, Wortzeiten in `words.json`.
 2. `python studio/timing.py folgeN <Sekunden>` erzeugt die Schnittzeiten.
-3. `FOLGE=N python studio/render.py <shot> anim <ordner>/main 30` je Einstellung (`splitL`/`splitR` in eigene Ordner).
+3. Vorschau aller Bilder: `SPP=2 RES=270 studio/rendern.sh N <ordner> "<einstellungen>"`, dann `python studio/pruefen.py spruenge ...` und `blatt ...`.
+   Endfassung: derselbe Befehl mit `SPP=6 RES=720` in einen neuen Ordner (4 Kerne: rund 1,5 Stunden je Folge). `splitL`/`splitR` landen in eigenen Ordnern.
 4. HUD, Einblendungen und Töne stehen in `folgeN/effekte.py`.
 5. `SRCFPS=30 python studio/compose.py folgeN <ordner> folgeN/stimme.mp3 folgeN.mp4`
 
-Figuren stehen in `studio/kit.py`, Kulissen in `studio/sets.py`, die Einstellungen in `studio/shots.py` (Folge 1) und `studio/shots2.py` (Folge 2).
+Figuren stehen in `studio/kit.py`, Kulissen in `studio/sets.py` und `studio/sets2.py`, die Einstellungen in `studio/shots.py` (Folge 1) und `studio/shots2.py` (Folge 2).
 Schrift: Barlow Semi Condensed (SIL Open Font License).
