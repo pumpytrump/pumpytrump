@@ -103,7 +103,7 @@ def pizzatower(x=-.62, y=1.25, top=2.86):
         box((.38, .38, h*.92), mat(c, .8), None, (x+ox, y+oy, z+h/2), (0, random.uniform(-.02, .02), r), .006)
         if k % 2: ball(.022, mat('#b8322a', .6), None, (x+ox+math.sin(r)*.195, y+oy-math.cos(r)*.193, z+h/2), (1, .25, .75), (0, 0, r), 8)
         z += h; k += 1
-    plane(.36, .23, sign('TRAGENDE\nWAND', .36, .23, '#ffe14a'), None, (x, y-.24, 1.28), (0, .07, .02))
+    plane(.36, .23, sign('TRAGENDE\nWAND', .36, .23, '#ffe14a'), None, (x, y-.264, 1.28), (0, .07, .02))
 def door(e, col='#a4562a', w=.86, h=2.05, knob=1, num=None, panel=None):
     """hinged at local x=-w/2, facing -y; returns hinge empty"""
     g = empty(e, (-w/2, 0, 0)); box((w, .05, h), mat(col, .5, .3, 5, panel, stretch=(5, 5, .5)) if panel else mat(col, .5), g, (w/2, 0, h/2))
@@ -116,7 +116,7 @@ def apartment(costume=True, house=False):
     random.seed(6)
     for k in range(22): box((4.4, .215, .06), mat(random.choice(['#6d4631', '#74503a', '#654030', '#7b563f']), .5, .15, 4, stretch=(.6, 6, 1)), None, (0, Y-.1-k*.22, -.03), bev=.006)
     box((4.4, .1, Z), BL, None, (0, Y+.05, Z/2)); box((.1, 5, Z), BL, None, (X+.05, -.6, Z/2)); 
-    box((.1, 1.1, Z), BL, None, (-X-.05, 1.5, Z/2)); box((.1, 2.2, Z), BL, None, (-X-.05, -1.12, Z/2)); box((.1, 1, Z-2.12), BL, None, (-X-.05, .48, 2.12+(Z-2.12)/2)); 
+    box((.1, 1.1, Z), BL, None, (-X-.05, 1.5, Z/2)); box((.1, 2.2, Z), BL, None, (-X-.05, -1.12, Z/2)); box((.104, 1.2, Z-2.12), BL, None, (-X-.05, .48, 2.12+(Z-2.12)/2), bev=0); 
     box((4.4, 5, .1), mat('#8b8a8c', .95, .3, 3, '#75726f'), None, (0, -.6, Z+.05)); box((4.2, .03, .1), mat('#e9e1d2', .6), None, (0, Y-.02, .05))
     def cr(d, im):
         random.seed(3)

@@ -1,5 +1,5 @@
 """Folge 1: HUD, Einblendungen, Toene. Wird von studio/compose.py in dessen Namensraum ausgefuehrt."""
-SPLIT = 'tuer'; WAHL = [('TÜR', 'y'), ('FENSTER', 'b')]; DEEP = ('ende', 'schoen', 'nureine'); HIGH = ('hihi', 'sekunde')
+HOEHE = {'STELZEN': 1590}; SPLIT = 'tuer'; WAHL = [('TÜR', 'y'), ('FENSTER', 'b')]; DEEP = ('ende', 'schoen', 'nureine'); HIGH = ('hihi', 'sekunde')
 CROWD = ((0, C['typ']), (C['wochen'], C['prinz']), (C['knuddel'], C['grosser'])); CHEER = C['fing']; TENSE = (C['batterie'], C['tuer'])
 def hud(T):
     r = [[pill([('TAG ', '#fff'), ('1', '#ffc629')])]]
@@ -18,7 +18,7 @@ def overlay(im, T):
     if s+.15 < T < C['stelzen']+.1:
         put(im, L['h1'], 285, 480, pop(T-s-.15), 4); arrow(im, (285, 540), (275, 640), pop(T-s-.15)); 
         if T > s+.45: put(im, L['h2'], 760, 420, pop(T-s-.45), -4); arrow(im, (740, 480), (690, 565), pop(T-s-.45))
-    if C['stelzen']+.1 < T < C['wochen']-.25: put(im, L['st'], 300, 1090, pop(T-C['stelzen']-.1), 3); arrow(im, (420, 1130), (545, 1215), 1)
+    if C['stelzen']+.1 < T < C['wochen']-.4: q = pop(T-C['stelzen']-.1); put(im, L['st'], 245, 1310, q, 3); arrow(im, (395, 1345), (528, 1392), q)
     if T >= C['tuer']:
         q = T-C['tuer']; put(im, L['tu'], 285, 470, pop(q)*(1+.04*math.sin(T*8)), 2); 
         if q > .5: put(im, L['fe'], 800, 470, pop(q-.5)*(1+.04*math.sin(T*8+2)), -2)

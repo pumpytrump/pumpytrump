@@ -13,7 +13,9 @@ def shoot(T, p): up(T); R.filepath = p; bpy.ops.render.render(write_still=True)
 if mode == 'still': t = time.time(); shoot(a+(b-a)*arg, out); print('STILL', name, round(time.time()-t, 1), flush=True)
 else:
     fps = int(arg); os.makedirs(out, exist_ok=True); i0, i1 = round(a*fps), round(b*fps)
-    for i in range(i0, i1):
+    fr = list(range(i0, i1)); fr = fr[::-1] if os.environ.get('REV') else fr; pk, pn = map(int, os.environ.get('PART', '0/1').split('/'))  # PART=1/3: jedes 3. Bild, REV=1: von hinten
+    for i in fr[pk::pn]:
         p = f'{out}/{i:05d}.jpg'
-        if not os.path.exists(p): shoot(i/fps, p[:-4]+'.part.jpg'); os.replace(p[:-4]+'.part.jpg', p)
+        q = f'{p[:-4]}.{os.getpid()}.part.jpg'
+        if not os.path.exists(p): shoot(i/fps, q); os.replace(q, p)
     print('DONE', name, i1-i0, flush=True)

@@ -32,7 +32,7 @@ def kuss(a, b):
         z = ease(t, 0, b-a); c.set((-.25+.35*z, lerp(-4.7, -3.75, z), 1.25), (-.02, 0, 1.18), 36)
     return u
 def kostuem(a, b):
-    corridor(); t0 = Human('torben', **TO); c = Cam(); E = empty(None, (.42, .25, 0)); silhouette(E); stilts(E)
+    corridor(); t0 = Human('torben', **TO); c = Cam(); E = empty(None, (.42, .25, 0)); silhouette(E); n0 = set(E.children); stilts(E); ST = [o for o in E.children if o not in n0]
     for i in (-1, 1): rod((i*.36, .02, 1.22), (i*.52, .0, .72), .1, plush(), E, .085); ball(.09, plush(), E, (i*.53, 0, .66))
     hg = empty(E, (.4, 0, 0)); f = Frog(hg); f.root.scale = (1, .55, 1); f.pose((-.4, -.08, 0), 0)
     sh = empty(hg, (-.4, .07, 0)); sh.rotation_euler = (0, 0, math.pi); silhouette(sh)
@@ -41,7 +41,8 @@ def kostuem(a, b):
     def u(T):
         o = ease(T, so+.35, so+.95)*(1-ease(T, b-.55, b-.15)); hg.rotation_euler = (0, 0, 2.35*o*-1 if False else o*1.9)
         for q in inner: q.hide_render = o < .06
-        for q in tk: q.hide_render = T > b-.5 and o < .42
+        for q in ST: q.hide_render = o < .12  # sonst schauen die Stelzen kurz durchs Froschbein
+        for q in tk: q.hide_render = T > b-.5 and o < .30
         j = ease(T, st+.1, st+.6); x = lerp(-.62, .42, j); z = .27*j+math.sin(j*math.pi)*.3; y = lerp(-.12, .10, j)
         w = pop(T, so+.1)*(1-j); t0.pose((x, y, z), 0, lh=lerp((-.21, -.05, .76), (-.32, -.1, 1.45), w), ldir=(0, 0, 1) if w > .5 else None, brow=.4, browtilt=.3, blink=blink(T), mouth=.05, smile=.4*w, lf=(-.17*j-.085*(1-j), 0, .04), rf=(.17*j+.085*(1-j), 0, .04), head=(0, .08*math.sin(T*5)*(1-j), 0))
         q = ease(T, a, b); c.set((.12, lerp(-4.5, -4.1, q), 1.25), (.16, .3, 1.12), 36)
@@ -161,7 +162,7 @@ def foto(a, b):
         d.rounded_rectangle([30, 610, 440, 790], 30, fill='#ffffff'); d.text((55, 655), 'So ordentlich!', font=font(54, 'Bold'), fill='#15131a', anchor='lm'); d.text((55, 735), 'Bin so stolz! ♥'.replace('♥', ''), font=font(54, 'Bold'), fill='#15131a', anchor='lm')
     pl = plane(.078, .156, imgmat(paint(500, 1000, sc), emit=1.0, alpha=False), ph, (0, -.0075, 0)); hh = [empty(), empty()]
     for h, i in zip(hh, (-1, 1)):
-        ball(.07, t0.sk, h, (i*.03, .05, -.03), (1, .5, 1.3)); rod((i*.05, .05, -.1), (i*.13, .1, -.42), .042, t0.sk, h)
+        ball(.07, t0.sk, h, (i*.03, .05, -.03), (1, .5, 1.3)); rod((i*.05, .05, -.1), (i*.21, .15, -.74), .042, t0.sk, h)
         for k in range(4): rod((i*.03, .012, -.045+k*.03), (-i*.012, -.022, -.045+k*.03), .0135, t0.sk, h)
     def u(T):
         s['upd'](T); k = T >= n-.05; root = V((-.02, -.5, 0)); yaw = .75; R = Matrix.Rotation(yaw, 3, 'Z')
@@ -181,7 +182,7 @@ def friseur(a, b):
     def u(T):
         s['upd'](T); k = ease(T, l0, l0+.45); root = V((.1, .1, 0)); z = 1.555+.24*k; B.location = root+V((0, .01, z)); B.rotation_euler = (.0, -.18*k, 0)
         t0.pose(root, 0, lh=(-.245, -.04, z+.02), rh=lerp((.245, -.04, z+.02), (.26, -.12, 1.25), k), ldir=(.3, 0, 1), rdir=(-.3, 0, 1) if k < .5 else (.1, -.2, 1), curl=(.3, .4), brow=-.1+.3*k, blink=.35, mouth=.05, look=(.1, .2*k), lhint=(-1, .1, 0), rhint=(1, .1, 0))
-        for i, q in enumerate(R+MK): x, y, d, w = rr[i]; t = T-l0-d*.6; q.hide_render = t < 0; z1 = 1.72-2.6*t*t; q.location = root+V((x*(.7+t), y-.12-.15*t, max(z1, .02))); q.rotation_euler = (w*t*2, w+t*4, 0)
+        for i, q in enumerate(R+MK): x, y, d, w = rr[i]; t = T-l0-d*.6; z1 = 1.72-2.6*t*t; q.hide_render = t < 0 or z1 > z+x*(.7+t)*math.sin(.18*k)-.03; q.location = root+V((x*(.7+t), y-.12-.15*t, max(z1, .02))); q.rotation_euler = (w*t*2, w+t*4, 0)
         q = ease(T, a, b); c.set((.02, lerp(-2.1, -1.45, q), 1.42), (.05, .1, lerp(1.25, 1.46, q)), 36)
     return u
 def fly(e):
@@ -205,7 +206,7 @@ def knuddel(a, b):
     bob = arena(False); c = Cam(); f = Frog(dirty=True); m = Human('mila', **MI); F = empty(); W = fly(F)
     def u(T):
         t = T-a; bob(T); s = .03*math.sin(t*5); f.pose((.25, .1, 0), .1, lh=(-.36, -.45, 1.0), head=(.05, .05, 0), lhint=(-1, 0, 0))
-        m.pose((-.02+s*.4, -.42, -.05), 2.35 if False else .55, lh=(-.05, .25, 1.2), rh=(.32, .18, 1.22), head=(.0, .38+s, -.1), blink=1, smile=1, mouth=.08, brow=.6, lhint=(-1, -.3, 0), rhint=(1, -.3, 0)); F.location = (.42+.04*math.sin(T*7), -.42, 1.38+.03*math.cos(T*9)); F.rotation_euler = (1.0, 0, .4); [setattr(w, 'rotation_euler', (0, (-1)**i*.7*math.sin(T*70), 0)) for i, w in enumerate(W)]
+        m.pose((-.02+s*.4, -.42, -.05), 2.35 if False else .55, lh=(.20, -.03, 1.33), rh=(.40, -.06, 1.24), ldir=(.75, .1, .65), rdir=(.35, -.1, .9), curl=(.25, .25), head=(.0, .38+s, -.1), blink=1, smile=1, mouth=.08, brow=.6, lhint=(-.2, -1, -.6), rhint=(.5, -.6, -1)); F.location = (.42+.04*math.sin(T*7), -.42, 1.38+.03*math.cos(T*9)); F.rotation_euler = (1.0, 0, .4); [setattr(w, 'rotation_euler', (0, (-1)**i*.7*math.sin(T*70), 0)) for i, w in enumerate(W)]
         c.set((.1, -1.9+.12*t, 1.42), (.13, 0, 1.36), 38)
     return u
 def shake(e, col, x, h=.2, heart=False):

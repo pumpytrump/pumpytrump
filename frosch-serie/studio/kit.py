@@ -172,7 +172,10 @@ def sign(lines, w, h, bg='#ffffff', fg='#111111', size=None, border=None, px=700
         tot = sum(l[2] for l in lines); s = H*.8/tot
         for t, c, r in lines: s = min(s, px*.86/max(font(100).getlength(t)/100, .01)/r)
         y = H/2-s*tot/2
-        for t, c, r in lines: d.text((px/2, y+s*r/2), t, fill=c, font=font(int(s*r)), anchor='mm'); y += s*r
+        for t, c, r in lines:
+            F, cy = font(int(s*r)), y+s*r/2; y += s*r
+            if '◄' not in t: d.text((px/2, cy), t, fill=c, font=F, anchor='mm'); continue
+            x = px/2-F.getlength(t)/2; t = t.replace('◄', ''); q = s*r*.5; d.text((x, cy), t, fill=c, font=F, anchor='lm'); x += F.getlength(t); d.polygon([(x, cy), (x+q, cy-q*.62), (x+q, cy+q*.62)], fill=c)  # Pfeil: fehlt in der Schrift
     return imgmat(paint(px, H, f, bg if isinstance(bg, tuple) else tuple(int(bg[i:i+2], 16) for i in (1, 3, 5))+(255,)), alpha=isinstance(bg, tuple))
 def light(loc, target, power, size=2, col='#ffffff', kind='AREA'):
     d = bpy.data.lights.new('l', kind); d.energy = power; d.color = hexc(col)[:3]
