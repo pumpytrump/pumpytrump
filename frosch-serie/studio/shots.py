@@ -37,10 +37,12 @@ def kostuem(a, b):
     hg = empty(E, (.4, 0, 0)); f = Frog(hg); f.root.scale = (1, .55, 1); f.pose((-.4, -.08, 0), 0)
     sh = empty(hg, (-.4, .07, 0)); sh.rotation_euler = (0, 0, math.pi); silhouette(sh)
     for z in (.95, 1.2): box((.09, .05, .08), mat('#e2b13c', .3, metal=.8), E, (.41, -.05, z))
-    so, st = C['typ'], C['stelzen']
+    so, st = C['typ'], C['stelzen']; inner = [q for o in E.children if o != hg for q in [o]+list(o.children_recursive)]+list(sh.children_recursive); tk = list(t0.root.children_recursive)
     def u(T):
         o = ease(T, so+.35, so+.95)*(1-ease(T, b-.55, b-.15)); hg.rotation_euler = (0, 0, 2.35*o*-1 if False else o*1.9)
-        j = ease(T, st+.1, st+.6); x = lerp(-.62, .42, j); z = .47*j+math.sin(j*math.pi)*.3; y = lerp(-.12, .12, j)
+        for q in inner: q.hide_render = o < .06
+        for q in tk: q.hide_render = T > b-.5 and o < .42
+        j = ease(T, st+.1, st+.6); x = lerp(-.62, .42, j); z = .27*j+math.sin(j*math.pi)*.3; y = lerp(-.12, .10, j)
         w = pop(T, so+.1)*(1-j); t0.pose((x, y, z), 0, lh=lerp((-.21, -.05, .76), (-.32, -.1, 1.45), w), ldir=(0, 0, 1) if w > .5 else None, brow=.4, browtilt=.3, blink=blink(T), mouth=.05, smile=.4*w, lf=(-.17*j-.085*(1-j), 0, .04), rf=(.17*j+.085*(1-j), 0, .04), head=(0, .08*math.sin(T*5)*(1-j), 0))
         q = ease(T, a, b); c.set((.12, lerp(-4.5, -4.1, q), 1.25), (.16, .3, 1.12), 36)
     return u
@@ -53,8 +55,8 @@ def fallen(a, b):
             g[i].pose((x-.45+sw*(1+z*2), .35, z-.38), 0, lh=(-.25, -.42, .45), rh=(.25, -.42, .45), lean=(.0, 0), lf=(-.12, .42, .42), rf=(.12, .42, .42), lknee=(0, -1, -.6), rknee=(0, -1, -.6), brow=.8, mouth=.3, smile=.5, head=(-.1, 0, 0))
         g[5].pose((3, 4, -3), 0)
         d = ease(t, (b-a)*.55, (b-a)*1.02); x = lerp(-.45, .22, d); z = lerp(.98, 1.0, d)+math.sin(d*math.pi)*.35
-        m.pose((x+sw*4, .1-.2*d, z), 0, lean=(0, 1.35*d), lh=(-.42, -.1, 1.62-.2*d), rh=(.42, -.1, 1.62), ldir=(-.3, 0, 1), rdir=(.3, 0, 1), mouth=.25+.75*ease(t, (b-a)*.5, (b-a)*.6), smile=.6*(1-d), brow=1)
-        f.pose((1.12, .1, 0), -.35, lh=lerp((-.46, -.1, .72), (-.35, -.5, 1.1), d), rh=lerp((.46, -.1, .72), (.3, -.55, 1.1), d)); c.set((.2, -5.6, 1.5), (.18, 0, 1.38), 36)
+        m.pose((x+sw*4, .1-.85*ease(d, 0, .6), z-.12*d), 0, lean=(0, 1.35*d), lh=(-.42, -.1, 1.62-.2*d), rh=(.42, -.1, 1.62), ldir=(-.3, 0, 1), rdir=(.3, 0, 1), mouth=.25+.75*ease(t, (b-a)*.5, (b-a)*.6), smile=.6*(1-d), brow=1)
+        f.pose((1.12, .1, 0), -.35, lh=lerp((-.46, -.1, .72), (-.35, -.55, .92), d), rh=lerp((.46, -.1, .72), (.3, -.58, .92), d)); c.set((.2, -5.6, 1.5), (.18, 0, 1.38), 36)
     return u
 def fangen(a, b):
     bob = arena(); c = Cam(); g = cheerers(3); m = Human('mila', **MI); f = Frog()
@@ -74,7 +76,7 @@ def panik(a, b):
     def u(T):
         t = T-a; bob(T); p = C['panik']; k = ease(t, .25, p-a-.1)*(1-.55*ease(T, b-.25, b)); sh = .006*math.sin(T*55)*ease(T, p-.1, p)
         f.pose((sh, 0, 0), 0); f.head.location = (sh, .05*k, 1.36+.25*k); f.head.rotation_euler = (-.22*k, 0, 0)
-        lx = math.sin(T*7)*.5 if T > p-.2 else 0; t0.pose((sh, -.085, -.09), 0, look=(lx, .1), brow=1.2, browtilt=.35, blink=0 if T > p-.4 else .3, mouth=.2)
+        lx = math.sin(T*7)*.5 if T > p-.2 else 0; w = ease(k, .1, .5); t0.pose((sh, lerp(.05, -.085, ease(k, .45, .8)), lerp(-.34, -.09, w)), 0, look=(lx, .1), brow=1.2, browtilt=.35, blink=0 if T > p-.4 else .3, mouth=.2)
         for q in t0.eyes: q[1].rotation_euler = (-1.0*ease(T, p-.4, p), 0, 0)
         for i, d in enumerate(sw): s = (T*.7+i*.37) % 1; d.location = ((-1)**i*(.03+.018*i), -.146, .30-.12*s); d.scale = (1, .6, 1.5)
         h = V((-.33, -.30, 1.42+.25*k)); aim(arm, (-.62, -.55, .8+.25*k), h); hd.set(h, (.5, .15, 1), .5, .4)
@@ -139,11 +141,11 @@ def stimmbruch(a, b):
         e.location = root+p+V((.05, -.05, .06)); q = ease(T, a, b); c.set((-.02, lerp(-2.9, -2.1, q), 1.4), (-.02, .4, lerp(1.12, 1.2, q)), 36)
     return u
 def ameisen(a, b):
-    s, t0, c = _flat(house=True); g = C['einzug']; S = sofa(s['box']); A = [ant(s['box'], 1.15) for _ in range(5)]
+    s, t0, c = _flat(house=True); g = C['einzug']; S = sofa(s['box']); A = [ant(s['box'], .85) for _ in range(6)]; [setattr(o, 'hide_render', True) for q in s['ants'] for o in q.children_recursive]
     def u(T):
         t0.pose((-.15, .55, 0), -.5, lh=(-.32, -.38, .95), ldir=(-.2, -.8, -.4), curl=(.1, .3), head=(.25, 0, -.35), look=(-.2, -.4), brow=.8, browtilt=.3, blink=blink(T), mouth=.1); s['upd'](T)
         k = ease(T, g-.2, b); S.location = (lerp(.66, .43, k), -.08+.004*math.sin(T*20), .012+.008*abs(math.sin(T*14))); S.scale = (.9,)*3
-        for i, q in enumerate(A): q.location = (lerp((.83, .8, .98, 1.12, 1.26)[i], (.56, .55, .74, .88, 1.02)[i], k), -.08+(-.055, .055, .02, -.03, .02)[i], .006*abs(math.sin(T*18+i))); q.rotation_euler = (0, 0, -math.pi/2+.12*math.sin(T*16+i*2))
+        for i, q in enumerate(A): q.location = ((.615, .615, .86, 1.09, 1.32, 1.55)[i]+lerp(.23, 0, k), -.08+(-.085, .085, .0, -.05, .02, -.03)[i], .006*abs(math.sin(T*18+i))); q.rotation_euler = (0, 0, -math.pi/2+.12*math.sin(T*16+i*2))
         z = ease(T, g-.75, g-.1); c.set(lerp((.35, -3.0, 1.15), (.25, -1.32, .34), z), lerp((-.45, .3, .85), (-.52, -.45, .17), z), lerp(32, 32, z))
     return u
 def foto(a, b):
@@ -173,12 +175,12 @@ def foto(a, b):
             hh[0].location = O+V((-.10, 0, -.1)); hh[1].location = O+V((.10, 0, -.1))
     return u
 def friseur(a, b):
-    s, t0, c = _flat(); B = empty(); OR = mat('#ee7420', .35); o = lathe([(0, .175), (.05, .172), (.11, .14), (.145, .08), (.16, .07), (.175, .07)], OR, B); o.modifiers.new('t', 'SOLIDIFY').thickness = .01
+    s, t0, c = _flat(); B = empty(); OR = mat('#ee7420', .35); o = lathe([(0, .232), (.07, .228), (.15, .185), (.195, .10), (.21, .08), (.23, .08)], OR, B); o.modifiers.new('t', 'SOLIDIFY').thickness = .01
     R = [mesh(*grid(lambda u, v: ((.02+.009*math.cos(v*6.28))*math.cos(u*6.28), (.02+.009*math.cos(v*6.28))*math.sin(u*6.28), .009*math.sin(v*6.28)), 14, 8), mat(['#f2b83a', '#e8d9a8', '#e8705a'][i % 3], .8)) for i in range(16)]
     MK = [ball(.013, mat('#f7f4ec', .3), nu=8) for i in range(6)]; random.seed(2); rr = [(random.uniform(-.2, .2), random.uniform(-.1, .12), random.uniform(0, .35), random.uniform(1, 6)) for _ in range(22)]; l0 = a+.55
     def u(T):
         s['upd'](T); k = ease(T, l0, l0+.45); root = V((.1, .1, 0)); z = 1.555+.24*k; B.location = root+V((0, .01, z)); B.rotation_euler = (.0, -.18*k, 0)
-        t0.pose(root, 0, lh=(-.2, -.02, z+.02), rh=lerp((.2, -.02, z+.02), (.26, -.12, 1.25), k), ldir=(.3, 0, 1), rdir=(-.3, 0, 1) if k < .5 else (.1, -.2, 1), curl=(.3, .4), brow=-.1+.3*k, blink=.35, mouth=.05, look=(.1, .2*k), lhint=(-1, .1, 0), rhint=(1, .1, 0))
+        t0.pose(root, 0, lh=(-.245, -.04, z+.02), rh=lerp((.245, -.04, z+.02), (.26, -.12, 1.25), k), ldir=(.3, 0, 1), rdir=(-.3, 0, 1) if k < .5 else (.1, -.2, 1), curl=(.3, .4), brow=-.1+.3*k, blink=.35, mouth=.05, look=(.1, .2*k), lhint=(-1, .1, 0), rhint=(1, .1, 0))
         for i, q in enumerate(R+MK): x, y, d, w = rr[i]; t = T-l0-d*.6; q.hide_render = t < 0; z1 = 1.72-2.6*t*t; q.location = root+V((x*(.7+t), y-.12-.15*t, max(z1, .02))); q.rotation_euler = (w*t*2, w+t*4, 0)
         q = ease(T, a, b); c.set((.02, lerp(-2.1, -1.45, q), 1.42), (.05, .1, lerp(1.25, 1.46, q)), 36)
     return u
@@ -222,17 +224,17 @@ def _headgear(t0):
 def batterie(a, b):
     s, t0, c = _flat(); e = empty(); device(e); e.scale = (1.35,)*3; L = ball(.012, mat('#ff2a2a', .2, emit=12), e, (.035, -.022, .045), nu=10)
     def u(T):
-        s['upd'](T); root = V((.12, .25, 0)); p = V((-.13, -.33, 1.17)); L.hide_render = (T*5) % 1 < .5
-        t0.pose(root, 0, lh=p, rh=(.12, -.26, 1.1), ldir=(.3, -.1, 1), rdir=(-.5, -.2, 1), curl=(.8, .8), brow=1.1, browtilt=.35, look=(-.15, -.45+.3*math.sin(T*9)), mouth=.35, head=(.14, .03*math.sin(T*20), 0)); e.location = root+p+V((.08, -.07, .05))
+        s['upd'](T); root = V((.12, .25, 0)); p = V((-.13, -.36, 1.03)); L.hide_render = (T*5) % 1 < .5
+        t0.pose(root, 0, lh=p, rh=(.12, -.30, .98), ldir=(.3, -.1, 1), rdir=(-.5, -.2, 1), curl=(.8, .8), brow=1.1, browtilt=.35, look=(-.15, -.45+.3*math.sin(T*9)), mouth=.35, head=(.14, .03*math.sin(T*20), 0)); e.location = root+p+V((.08, -.07, .05))
         q = ease(T, a, b); c.set((.1, lerp(-1.7, -1.35, q), 1.4), (.1, .1, 1.32), 36)
     return u
 def kopf(a, b):
     s, t0, c = _flat(); s['frog'].head.location.z = -9; e = empty(); device(e); H = _headgear(t0); z = C['zwei']; n = C['nureine']; kids = [t0.head]+list(t0.head.children_recursive)
     def u(T):
         s['upd'](T); root = V((.12, .25, 0)); k = ease(T, a+.35, a+1.0); d = ease(T, n-.3, n)
-        H.location = lerp(lerp((-.62, -.2, .95), (-.1, -.3, 1.75), ease(T, a+.35, a+.7)), (0, 0, 1.27), ease(T, a+.65, a+1.0)); H.rotation_euler = (.05*talk(T, n, b), lerp(-.5, .06*math.sin(T*3), k), 0)
+        H.location = lerp(lerp((-.50, -.22, .85), (-.02, -.12, 1.66), ease(T, a+.25, a+.7)), (0, 0, 1.27), ease(T, a+.65, a+1.0)); H.rotation_euler = (.05*talk(T, n, b), lerp(-.5, .06*math.sin(T*3), k), 0)
         for o in kids: o.hide_render = k > .96
-        p = V(lerp((.24, -.16, 1.0), (.17, -.42, 1.33), d)); t0.pose(root, 0, lh=lerp((-.4, -.2, 1.05), (-.24, -.05, .85), k), rh=p, rdir=(-.3, -.1, 1), curl=(.3, .8), lhint=(-1, .2, 0), look=(-.4, -.2), brow=1, browtilt=.3)
+        g = ease(T, a+1.05, a+1.4); p = V(lerp((.24, -.16, 1.0), (.17, -.42, 1.33), d)); t0.pose(root, 0, lh=lerp(tuple(H.location+V((-.30 if k > .3 else .12, -.12, .12))), (-.24, -.05, .85), g), rh=p, rdir=(-.3, -.1, 1), curl=(.3, .8), lhint=(-1, .2, 0), look=(-.4, -.2), brow=1, browtilt=.3)
         e.location = root+p+V((-.05, -.05, .06)); q = ease(T, z-.3, b); c.set((lerp(-.05, .1, q), lerp(-2.7, -1.75, q), 1.45), (.08, .3, lerp(1.2, 1.4, q)), 36)
     return u
 def innen(a, b):
@@ -258,7 +260,7 @@ def splitL(a, b):
     box((.1, 6, 4), mat('#d4a753', .9), None, (-3.7, 0, 1.5)); light((-2.7, -.2, 2.4), (-2.5, .5, 1), 25, .5, '#ffe9c6')
     def u(T):
         s['upd'](T); k = ease(T, a+.1, a+.8); s['doorframe'].scale = (-1, 1, 1); s['door'].rotation_euler = (0, 0, -1.05*k-.05*math.sin(T*3)*k); root = V((-1.05, .42, 0)); t0.pose(root, .1, lh=(-.40, -.02, 1.0), rh=(.24, .02, .85), lean=(0, 0)); H.rotation_euler = (0, .08*math.sin(T*6), -.25+.3*math.sin(T*2))
-        m.pose((-2.45, .42, 0), 1.0, lh=(-.1, -.3, 1.02), rh=(.12, -.3, 1.02), head=(0, .1, 0), smile=.8, mouth=.2, brow=.8, blink=blink(T)); tr.location = (-2.17, .20, 1.06); tr.rotation_euler = (0, 0, 1.0)
+        m.pose((-2.36, .52, 0), .9, lh=(-.1, -.3, 1.02), rh=(.12, -.3, 1.02), head=(0, .1, 0), smile=.8, mouth=.2, brow=.8, blink=blink(T)); tr.location = (-2.12, .28, 1.06); tr.rotation_euler = (0, 0, .9)
         c.set((.75, -2.75, 1.5), (-1.60, .4, 1.06), 25)
     return u
 def splitR(a, b):

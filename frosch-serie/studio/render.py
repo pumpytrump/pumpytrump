@@ -13,5 +13,5 @@ else:
     fps = int(arg); os.makedirs(out, exist_ok=True); i0, i1 = round(a*fps), round(b*fps)
     for i in range(i0, i1):
         p = f'{out}/{i:05d}.jpg'
-        if not os.path.exists(p): shoot(i/fps, p)
+        if not os.path.exists(p): shoot(i/fps, p[:-4]+'.part.jpg'); os.replace(p[:-4]+'.part.jpg', p)
     print('DONE', name, i1-i0, flush=True)

@@ -71,8 +71,8 @@ def silhouette(root, tape=True):
         for x, z, r in ((-.1, 1.25, .5), (.12, .95, -.3), (0, .8, .1)): box((.2, .01, .045), WH, root, (x, -.085, z), (0, r, 0), bev=.002)
 def stilts(root, x=.17):
     for i in (-1, 1):
-        box((.13, .13, .46), mat('#8a8d96', .8, .3, 30), root, (i*x, -.12, .23)); 
-        for z in (.1, .24, .38): box((.137, .137, .035), mat('#e8e6ee', .5), root, (i*x, -.12, z), (0, .12*i, 0))
+        box((.13, .13, .27), mat('#8a8d96', .8, .3, 30), root, (i*x, -.12, .135)); 
+        for z in (.05, .135, .22): box((.137, .137, .035), mat('#e8e6ee', .5), root, (i*x, -.12, z), (0, .12*i, 0))
 def ant(parent=None, s=1):
     e = empty(parent); e.scale = (s,)*3; B = mat('#17121a', .25)
     for y, r, sc in ((0, .03, (1, 1.1, .9)), (-.052, .027, (1, 1, 1)), (.062, .038, (1, 1.35, 1))): ball(r, B, e, (0, y, .045), sc, nu=14)
@@ -170,7 +170,7 @@ def apartment(costume=True, house=False):
     world('#8fa8cc', .62); light((-1.6, -2.8, 2.75), (0, .3, .9), 190, 1.4, '#ffe3c0'); light((1.8, -2.0, 2.6), (0, .6, 1), 50, 1.3, '#a9c8ff'); light((.35, 1.55, 2.6), (.1, 0, 1.2), 34, .7, '#d6ebff')
     def upd(t):
         for k, a in enumerate(ns['ants']):
-            s = ((k/7+t*.05) % 1); x = lerp(1.0, -.70, s); a.location = (x, -.52-.12*math.sin(x*4), abs(math.sin(t*16+k))*.008); a.rotation_euler = (0, 0, -math.pi/2+.15*math.sin(t*16+k))
+            s = ((k/7+t*.05) % 1); x = lerp(1.45, -.72, s); a.location = (x, -.52-.12*math.sin(x*4), abs(math.sin(t*16+k))*.008); a.rotation_euler = (0, 0, -math.pi/2+.15*math.sin(t*16+k))
     ns['upd'] = upd; return ns
 def hallway(open_=0):
     WP = [mat('#e2b765', .9), mat('#d4a753', .9)]
