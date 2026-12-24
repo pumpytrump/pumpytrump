@@ -9,7 +9,7 @@ Cheer-Captain Mila (22) liebt Quaki, das Frosch-Maskottchen. Darin steckt Torben
 | Tag | Idee | Abstimmung |
 |---|---|---|
 | 1 | Mila folgt den Froschspuren bis zu Torbens Tür | Tür oder Fenster |
-| 2 | Folge der Abstimmung; Torben muss den Frosch waschen, und er läuft ein | Trockner oder Föhn |
+| 2 | Torben landet im Müllcontainer; Mila wäscht den Frosch bei 90 Grad, und er läuft ein | Ziehen oder Malen |
 | 3 | Erster Friseurbesuch ohne Müslischüssel | Locken oder Glatze |
 | 4 | Fitnessstudio: Die Hantel gewinnt | Trainer oder YouTube |
 | 5 | Mila will ein Date, mit dem Frosch | Restaurant oder Picknick |
@@ -25,8 +25,9 @@ Cheer-Captain Mila (22) liebt Quaki, das Frosch-Maskottchen. Darin steckt Torben
 ## Neue Folge bauen
 1. `folgeN/script.py` (Untertitel und Cues) schreiben, Stimme als `stimme.mp3` aufnehmen, Wortzeiten in `words.json`.
 2. `python studio/timing.py folgeN <Sekunden>` erzeugt die Schnittzeiten.
-3. `python studio/render.py <shot> anim <ordner>/main 15` je Einstellung (`splitL`/`splitR` in eigene Ordner).
-4. `python studio/compose.py folgeN <ordner> folgeN/stimme.mp3 folgeN.mp4`
+3. `FOLGE=N python studio/render.py <shot> anim <ordner>/main 30` je Einstellung (`splitL`/`splitR` in eigene Ordner).
+4. HUD, Einblendungen und Töne stehen in `folgeN/effekte.py`.
+5. `SRCFPS=30 python studio/compose.py folgeN <ordner> folgeN/stimme.mp3 folgeN.mp4`
 
-Figuren stehen in `studio/kit.py`, Kulissen in `studio/sets.py`, die Einstellungen von Folge 1 in `studio/shots.py`.
+Figuren stehen in `studio/kit.py`, Kulissen in `studio/sets.py`, die Einstellungen in `studio/shots.py` (Folge 1) und `studio/shots2.py` (Folge 2).
 Schrift: Barlow Semi Condensed (SIL Open Font License).

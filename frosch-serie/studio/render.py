@@ -1,6 +1,6 @@
 """python render.py <shot> still <out.png> [frac] | python render.py <shot> anim <outdir> <fps>"""
-import sys, time; sys.path.insert(0, __file__.rsplit('/', 1)[0])
-from shots import *
+import sys, time, os; sys.path.insert(0, __file__.rsplit('/', 1)[0])
+from importlib import import_module; globals().update(vars(import_module('shots'+os.environ.get('FOLGE', '').replace('1', ''))))
 name, mode, out = sys.argv[1:4]; arg = float(sys.argv[4]) if len(sys.argv) > 4 else .6
 reset(); a, b = span(name); up = globals()[name](a, b); S = bpy.context.scene; R = S.render
 R.engine = 'CYCLES'; Y = S.cycles; Y.device = 'CPU'; Y.samples = int(os.environ.get('SPP', 10)); Y.use_denoising = True; Y.denoiser = 'OPENIMAGEDENOISE'; Y.max_bounces = 3; Y.diffuse_bounces = 2; Y.glossy_bounces = 2; Y.transparent_max_bounces = 6; Y.use_adaptive_sampling = True; Y.caustics_reflective = Y.caustics_refractive = False; Y.sample_clamp_indirect = 4

@@ -29,7 +29,7 @@ def capimg(c):
             d.rounded_rectangle([8, 34+off, w+8, 34+h+off], 34, fill=cc, outline=INK, width=8)
         d.polygon([(w/2-26, 40), (w/2+34, 40), (w/2+16, 4)], fill=INK); d.polygon([(w/2-14, 46), (w/2+24, 46), (w/2+13, 18)], fill=fill); d.text((w/2+8, 34+h/2), q, font=f, fill='white', anchor='mm'); return o
     if st == 't': return rich('„'+a.lower().replace('sekunde', 'se-KUN-de')+'“', 62, 'w')
-    if col == 'split': return joinh([rich('TÜR', 104, 'y'), rich('ODER', 84, 'w'), rich('FENSTER', 104, 'b')])
+    if col == 'split': return joinh([rich(WAHL[0][0], 104, WAHL[0][1]), rich('ODER', 84, 'w'), rich(WAHL[1][0], 104, WAHL[1][1])])
     p = []
     if a: p.append(rich(a, fit(a, 80 if b else 88), 'w' if b else col))
     if b: p.append(rich(b, fit(b, 124), col))
@@ -39,7 +39,6 @@ def joinh(ims):
     for i in ims: o.alpha_composite(i, (x, (o.height-i.height)//2)); x += i.width
     if o.width > 1000: o = o.resize((1000, int(o.height*1000/o.width)))
     return o
-CI = [capimg(c) for c in CAP]
 def pill(parts, bg=(26, 18, 38, 225), bar=None):
     f = font(36, 'ExtraBold'); w = int(sum(f.getlength(t) for t, _ in parts))+34; o = Image.new('RGBA', (w, 56), (0,)*4); d = ImageDraw.Draw(o); d.rounded_rectangle([0, 0, w-1, 53], 14, fill=bg, outline=(255, 255, 255, 40), width=2); x = 17
     for t, c in parts:
@@ -49,13 +48,6 @@ def pill(parts, bg=(26, 18, 38, 225), bar=None):
         else: d.text((x, 26), t, font=f, fill=c, anchor='lm'); x += f.getlength(t)
     if bar is not None: d.rectangle([14, 46, 14+(w-28)*bar, 50], fill='#ff5a7a')
     return o
-def hud(T):
-    r = [[pill([('TAG ', '#fff'), ('1', '#ffc629')])]]
-    if C['wochen'] <= T < C['heute']: r[0].append(pill([('VOR 2 WOCHEN', '#2a1a10')], (255, 198, 41, 240)))
-    if T >= C['torben']+.4:
-        e = 0 if T < C['ichbin']+.6 else 10 if T < C['sekunde']+.3 else 25
-        r[0] += [pill([('18', '#ffc629'), (' TAGE', '#fff')]), pill([('ENTTARNT ', '#fff'), (f'{e}%', '#ff5a5a' if e else '#ffc629')], bar=e/100)]; r.append([pill([('<3', '#ff7fb0'), (' FROSCH ', '#fff'), ('100', '#ff7fb0')], bar=1), pill([('<3', '#ff7fb0'), (' TORBEN ', '#fff'), ('0', '#ffc629')], bar=0)])
-    return r
 def pop(t, d=.16): x = min(max(t/d, 0), 1); return 1+2.2*(x-1)**3+1.2*(x-1)**2
 def put(im, o, cx, cy, s=1, rot=0):
     if s <= .02: return
@@ -68,11 +60,11 @@ def arrow(im, p, q, n=1.):
     for c, w in ((INK[:3], 24), ((255, 255, 255), 10)): d.line(pts, fill=c, width=w, joint='curve'); d.polygon(hd, fill=c, outline=c, width=w//2 if w > 12 else 1)
 heart = Image.new('RGBA', (120, 120), (0,)*4); _d = ImageDraw.Draw(heart)
 for c, g in ((INK, 0), ((240, 45, 95, 255), 9)): _d.ellipse([8+g, 14+g, 64-g/3, 68-g/3], fill=c); _d.ellipse([56+g/3, 14+g, 112-g, 68-g/3], fill=c); _d.polygon([(13+g*1.3, 54), (107-g*1.3, 54), (60, 110-g*1.4)], fill=c)
-L = dict(h1=rich('1,62 m', 78, 'y'), h2=rich('1,97 m', 78, 'b'), st=rich('STELZEN', 84, 'y'), tu=rich('TÜR', 118, 'y'), fe=rich('FENSTER', 100, 'b'), mv=rich('MEISTE STIMMEN GEWINNEN', 66, 'r'))
+exec(compile(open(F+'/effekte.py').read(), F+'/effekte.py', 'exec')); CI = [capimg(c) for c in CAP]
 yy, xx = np.mgrid[0:H, 0:W]; vig = 1-.30*np.clip((((xx/W-.5)*1.5)**2+((yy/H-.5)*1.35)**2)-.22, 0, 1)[..., None]; vig = vig.astype('float32')
 def base(T):
     i = min(int(T*SRC+1e-6), int(round(END*SRC))-1)
-    if i < round(C['tuer']*SRC): im = Image.open(f'{FR}/main/{i:05d}.jpg').resize((W, H), Image.LANCZOS)
+    if i < round(C[SPLIT]*SRC): im = Image.open(f'{FR}/main/{i:05d}.jpg').resize((W, H), Image.LANCZOS)
     else:
         l, r = [Image.open(f'{FR}/{s}/{i:05d}.jpg').resize((600, H), Image.LANCZOS) for s in ('splitL', 'splitR')]; im = Image.new('RGB', (W, H)); im.paste(l, (0, 0)); m = Image.new('L', (600, H), 0); ImageDraw.Draw(m).polygon([(94, 0), (600, 0), (600, H), (34, H)], fill=255); im.paste(r, (480, 0), m); ImageDraw.Draw(im).line([(574, 0), (514, H)], fill='white', width=9)
     return Image.fromarray((np.asarray(im)*vig).astype('uint8'))
@@ -84,19 +76,7 @@ def frame(n):
         x = 42
         for p in r: im.paste(p, (x, y), p); x += p.width+14
         y += 66
-    if T < C['typ']:
-        for j in range(6):
-            q = (T-.7-j*.45)
-            if 0 < q < 1.7: put(im, heart, 470+90*math.sin(j*2.1+q*3), 560-330*q, min(1, q*5)*(.95-.35*(j % 2))*min(1, (1.7-q)*3), 14*math.sin(q*5+j))
-    s = C['typ']
-    if s+.15 < T < C['stelzen']+.1:
-        put(im, L['h1'], 285, 480, pop(T-s-.15), 4); arrow(im, (285, 540), (275, 640), pop(T-s-.15)); 
-        if T > s+.45: put(im, L['h2'], 760, 420, pop(T-s-.45), -4); arrow(im, (740, 480), (690, 565), pop(T-s-.45))
-    if C['stelzen']+.1 < T < C['wochen']-.25: put(im, L['st'], 300, 1090, pop(T-C['stelzen']-.1), 3); arrow(im, (420, 1130), (545, 1215), 1)
-    if T >= C['tuer']:
-        q = T-C['tuer']; put(im, L['tu'], 285, 470, pop(q)*(1+.04*math.sin(T*8)), 2); 
-        if q > .5: put(im, L['fe'], 800, 470, pop(q-.5)*(1+.04*math.sin(T*8+2)), -2)
-        if T > C['kommentiere']: put(im, L['mv'], W/2, 1175, pop(T-C['kommentiere']))
+    overlay(im, T)
     return im
 # ---------- sound ----------
 N = int(END*SR); rng = np.random.default_rng(1)
@@ -108,8 +88,8 @@ def sound():
     def seg(cue, nxt, af):
         a, b = int(turns[cue][0]*SR), int(turns[cue][1]*SR); y = filt(v[a:b], af); y = np.pad(y, (0, max(0, b-a-len(y))))[:b-a]; e = 400; y[:e] *= np.linspace(0, 1, e); y[-e:] *= np.linspace(1, 0, e); v[a:b] = y
     deep = f'asetrate={SR}*0.80,aresample={SR},atempo=1.25,bass=g=5,aecho=0.8:0.6:18:0.25,volume=1.5'; high = f'asetrate={SR}*1.22,aresample={SR},atempo=0.8197,volume=1.2'
-    for c in ('ende', 'schoen', 'nureine'): seg(c, None, deep)
-    for c in ('hihi', 'sekunde'): seg(c, None, high)
+    for c in DEEP: seg(c, None, deep)
+    for c in HIGH: seg(c, None, high)
     v = v/np.abs(v).max()*.9; fx = np.zeros(N+SR*4)
     def add(t, x, g=1): i = int(max(t, 0)*SR); fx[i:i+len(x)] += x*g
     tt = lambda d: np.arange(int(d*SR))/SR
@@ -120,26 +100,17 @@ def sound():
     def thud(): t = tt(.3); return np.sin(2*np.pi*(90*t-60*t*t))*np.exp(-t*14)
     def knock(): t = tt(.12); return (np.sin(2*np.pi*170*t)+.5*bp(rng.normal(size=len(t)), 300, 1500))*np.exp(-t*45)
     def sweep(a, b, d): t = tt(d); return np.sin(2*np.pi*(a*t+(b-a)*t*t/(2*d)))*np.exp(-t*2/d)
-    for c in ('typ', 'heute', 'prinz', 'torben', 'stimme', 'eltern', 'friseur', 'dreck', 'grosser', 'batterie', 'tuer'): add(C[c]-.16, whoosh(), .22)
     for c in CAP:
         if c[2]: add(c[0], poof(), .10)
-    for i in range(3): add(.7+i*.45, ding([1047, 1319, 1568][i]), .09)
-    add(C['typ']+.35, whoosh(.6), .2); add(C['stelzen']+.1, boing(), .25); add(C['stelzen']+.6, thud(), .5); add(C['fing']-.7, sweep(1300, 400, .65), .10); add(C['fing']+.05, thud(), .6); add(C['fing']+.15, ding(1568), .1)
-    for i in range(2): add(C['panik']+i*.18, sweep(500, 1100, .16), .10)
-    add(C['perfekt']+.3, ding(1319), .12); add(C['perfekt']+.42, ding(1760), .12); add(C['bauch']+.75, poof(), .3); add(C['alter'], ding(880), .06); add(C['bruch']+.1, boing(), .2); add(C['einzug']+.2, ding(1568), .1); add(C['nie'], ding(2093, .4), .14); add(C['friseur']+.55, poof(), .35)
-    for i in range(12): add(C['friseur']+.8+rng.uniform(0, .8), ding(rng.uniform(2200, 4200), .06), .04)
-    for i in range(3): add(C['grosser']-.02+i*.14, knock(), .35)
-    for i in range(4): add(C['batterie']+i*.4, sweep(980, 980, .12), .07)
-    add(C['werwar']-.05, thud(), .5); add(C['tuer']+.5, thud(), .5)
-    t = tt(C['grosser']-C['dreck']); add(C['dreck'], np.sign(np.sin(2*np.pi*(185*t+3*np.sin(2*np.pi*5*t))))*.5*(.6+.4*np.sin(2*np.pi*2.2*t)), .035)
+    ns = dict(locals()); toene(**{k: ns[k] for k in 'add tt whoosh ding poof boing thud knock sweep'.split()})
     cr = bp(rng.normal(size=N), 350, 1900); g = np.zeros(N)
-    for a, b in ((0, C['typ']), (C['wochen'], C['prinz']), (C['knuddel'], C['grosser'])): g[int(a*SR):int(b*SR)] = 1
-    k = int(.12*SR); g = np.convolve(g, np.ones(k)/k, 'same'); swell = 1+1.2*np.exp(-((np.arange(N)/SR-C['fing']-.5)/.6)**2); fx[:N] += cr*g*swell*.05
+    for a, b in CROWD: g[int(a*SR):int(b*SR)] = 1
+    k = int(.12*SR); g = np.convolve(g, np.ones(k)/k, 'same'); swell = 1+1.2*np.exp(-((np.arange(N)/SR-CHEER-.5)/.6)**2); fx[:N] += cr*g*swell*.05
     # music: plucky bass + mallet loop, tension version from 'batterie'
     mu = np.zeros(N+SR*2); beat = 60/126; roots = [48, 45, 41, 43]; hz = lambda n: 440*2**((n-69)/12)
     def pl(n, d, k): t = tt(d); return (np.sin(2*np.pi*hz(n)*t)+.35*np.sin(4*np.pi*hz(n)*t)+.12*np.sin(6*np.pi*hz(n)*t))*np.exp(-t*k)
     for i in range(int(END/beat*2)):
-        T = i*beat/2; r = roots[(i//16) % 4]; ten = C['batterie'] <= T < C['tuer']; j = int(T*SR); r = 45 if ten else r; e = i % 8
+        T = i*beat/2; r = roots[(i//16) % 4]; ten = TENSE[0] <= T < TENSE[1]; j = int(T*SR); r = 45 if ten else r; e = i % 8
         def ad(x, g): mu[j:j+len(x)] += (x*g)[:len(mu)-j]
         if e in (0, 3, 4, 6): ad(pl(r-12+(7 if e == 6 else 0), .35, 9), .5)
         if not ten and e in (2, 6): [ad(pl(r+12+q, .2, 18), .14) for q in ((0, 4, 7) if r != 45 else (0, 3, 7))]

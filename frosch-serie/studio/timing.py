@@ -3,7 +3,7 @@ import json, sys, difflib, re, os
 F = sys.argv[1]; sys.path.insert(0, F); from script import CHUNKS
 W = json.load(open(F+'/words.json')); total = float(sys.argv[2])
 nz = lambda s: re.sub(r'[^a-zäöü0-9]', '', s.lower().replace('ß', 'ss'))
-num = {'18': 'achtzehn', '22': 'zweiundzwanzig', '9': 'neun', '6': 'sechs', '3': 'drei', '2': 'zwei'}
+num = {'30': 'dreissig', '30°': 'dreissig', '90': 'neunzig', '17': 'siebzehn', '18': 'achtzehn', '22': 'zweiundzwanzig', '9': 'neun', '6': 'sechs', '3': 'drei', '2': 'zwei'}
 hyp = [num.get(nz(w[2]), nz(w[2])) for w in W]; ref = []; own = []
 for i, c in enumerate(CHUNKS):
     for w in (c[1]+' '+c[2]).replace('-', ' ' if 'CHEER' not in c[1] else '-').split(): ref.append(nz(w)); own.append(i)
