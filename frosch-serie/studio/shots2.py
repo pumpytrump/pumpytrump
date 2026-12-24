@@ -31,7 +31,7 @@ def muell(a, b):
     def u(T):
         t = T-a; root = V((-.02, -.45, lerp(-1.0, .26, pop(T, up, .3)))); w = math.sin(T*3); s = ease(T, st-.05, st+.35)
         t0.pose(root, 0, lh=lerp((-.3, -.1, 1.5), (-.42, -.42, .98), ease(T, up+.2, up+.5)), rh=lerp((.3, -.1, 1.5), (.42, -.42, .98), ease(T, up+.2, up+.5)), curl=(.6, .6)); H.rotation_euler = (.12*s, .16*w*(1-s)+.12*math.sin(T*14)*ease(T, st+.3, st+.4)*(1-ease(T, st+.8, st+1)), .1*w); vis(t0.root, T > up-.02); vis(t0.head, False)
-        for q, vx, vz, r in D: z = 1.2+vz*t-4.9*t*t; q.location = (vx*t*.8, -.5-.35*abs(vx)*t, max(z, .05)); q.rotation_euler = (r*min(t, 1), r*min(t, 1), 0); vis(q, t < 1.6)
+        for q, vx, vz, r in D: z = 1.2+vz*t-4.9*t*t; q.location = (vx*t*.8, -.5-.35*abs(vx)*t, max(z, .05)); q.rotation_euler = (r*min(t, 1), r*min(t, 1), 0); vis(q, z > .92 or t < .3)   # was zurueckfaellt, verschwindet im Container
         for i, g in enumerate(G): p = (T*.5+i*.23) % 1; g.location = ((-.66, -.46, .0, .48, .68)[i], -.62, (1.35, 1.6, 2.12, 1.55, 1.3)[i]+.5*p); g.scale = (max(.001, 1.5*math.sin(p*math.pi)*s),)*3
         for i, q in enumerate(F): q.location = (.55*math.cos(T*3.4+i*3), -.55+.3*math.sin(T*3.4+i*3), 2.32+.07*math.sin(T*6+i*2)); q.rotation_euler = (.5, 0, T*4+i*3+math.pi); q.scale = (max(.001, 1.2*s),)*3; [setattr(x, 'rotation_euler', (0, (-1)**n*.7*math.sin(T*70), 0)) for n, x in enumerate(W[i])]
         q = ease(T, st-.3, b); c.set((lerp(-.25, .0, q), lerp(-4.4, -3.0, q), lerp(1.7, 1.75, q)), (0, -.3, lerp(1.25, 1.55, q)), 36)
@@ -56,7 +56,7 @@ def ausrede(a, b):
     alley(False); dumpster(); t0 = Human('torben', **TO); H = froghead(None, .92); H.location = (.58, -.70, 1.25); H.rotation_euler = (.1, .12, .15); peel(t0.head, (.0, -.02, .335), .8); e = empty(); device(e); e.scale = (1.3,)*3; c = Cam(); so = C['sofort']; r = C['reinigung']; F = empty(); W = fly(F)
     def u(T):
         k = ease(T, r-.4, r-.08); x = ease(T, so-.05, so+.15)*(1-k); root = V((-.12, -.42, .30)); p = V(lerp((-.30, -.36, 1.10), (-.12, -.33, 1.33), k)); tk = talk(T, r, b-.1)
-        t0.pose(root, 0, lh=p, rh=lerp((.30, -.36, .96), (.34, -.30, 1.02), k), ldir=(.35, -.1, 1), curl=(.8, .5), head=(.03-.06*k, .05*math.sin(T*3)+.1*k, .2*math.sin(T*3)*(1-k)+.02*math.sin(T*45)*x), look=(.55*math.sin(T*5)*(1-k), .1), brow=.7+.5*x, browtilt=.35*(1-k)-.25*k, blink=blink(T)+.4*k, mouth=.1+.45*x*(1-k)+tk, smile=.5*k)
+        t0.pose(root, 0, lh=p, rh=lerp((.30, -.36, .96), (.34, -.30, 1.02), k), ldir=(.35, -.1, 1), curl=(.8, .5), head=(.03-.06*k, .05*math.sin(T*3)+.1*k, .2*math.sin(T*3)*(1-k)+.02*math.sin(T*45)*x), look=(.55*math.sin(T*5)*(1-k), .1), brow=.7+.5*x, browtilt=.35*(1-k)-.25*k, blink=blink(T)+.3*k, mouth=.1+.45*x*(1-k)+tk, smile=.5*k)
         e.location = root+p+V((.05, -.06, .03)); e.rotation_euler = (0, .1, .1); H.rotation_euler = (.1, .12+.05*tk*math.sin(T*20), .15)
         F.location = (.28+.3*math.cos(T*4), -.7, 2.16+.05*math.sin(T*6)); F.scale = (1.1,)*3; F.rotation_euler = (.5, 0, T*4+math.pi); [setattr(q, 'rotation_euler', (0, (-1)**i*.7*math.sin(T*70), 0)) for i, q in enumerate(W)]
         q = ease(T, a, b); c.set((lerp(.32, .26, q), lerp(-3.4, -3.0, q), 1.72), (.25, -.4, lerp(1.46, 1.50, q)), 36)
@@ -107,7 +107,7 @@ def neunzig(a, b):
     world('#dfe8f2', .5); light((-1.2, -2.2, 1.8), (0, 0, .1), 70, 1, '#fff0d8'); rl = light((0, -1.2, .7), (0, 0, 0), .1, .5, '#ff3a1a'); z0 = C['neunzig']+.55
     def u(T):
         k = ease(T, z0, z0+.45); an = lerp(-2.2, .75, k)+.05*math.sin(T*40)*(k == 1)*(T < z0+.7); D.rotation_euler = (0, an, 0); rl.data.energy = .1+26*k*(.75+.25*math.sin(T*14)); [vis(o, k > .2+.2*i) for i, o in enumerate(LM)]
-        off = ease(T, z0+.5, z0+.75); h = V((.26*math.sin(an*.5+.7)+.12+.5*off, -.32-.1*off, -.17-.03*math.cos(an)-.3*off)); aim(arm, h+(V((.95+.3*off, -.75, -1.15))-h).normalized()*1.07, h); hd.set(h, (-.55, .35, .75), .55, lerp(-.3, .4, k), -1)
+        off = ease(T, z0+.5, z0+.75); h = V((.26*math.sin(an*.5+.7)+.12+.15*(1-k)+.5*off, -.32-.1*off, -.17-.03*math.cos(an)-.3*off)); aim(arm, h+(V((.95+.3*off, -.75, -1.15))-h).normalized()*1.07, h); hd.set(h, (-.55, .35, .75), .55, lerp(-.3, .4, k), -1)
         for i, q in enumerate(S): s = (T*.7+i*.125) % 1; q.location = (-.62+i*.18, -.1, .72+.4*s); q.scale = (max(.001, 1.3*math.sin(s*math.pi)*ease(T, z0+.4, z0+.6)),)*3
         q = ease(T, a, b); sh = .008*math.sin(T*60)*(k > .95); c.set((sh, lerp(-2.25, -1.8, q), .14), (sh, 0, .08), 38)
     return u
@@ -167,7 +167,7 @@ def klar(a, b):
         c.set(lerp((.16, -3.0, 1.45), (.52, -1.6, 1.25), k), lerp((.14, .1, 1.18), (.58, 0, 1.12), k), 36)
     return u
 def daheim(a, b):
-    s = apartment(False); t0 = Human('torben', **TO); f = tiny(.21); c = Cam(); kk = C['kein']; w = C['wastun']
+    s = apartment(False); t0 = Human('torben', **TO); f = tiny(.21); c = Cam(); kk = C['kein']; w = C['wastun']; vis(t0.karte, False)
     def u(T):
         s['upd'](T); k = ease(T, kk-.1, kk+.2); q = ease(T, w-.15, w+.15); sh = .006*math.sin(T*48)*k*(1-q); root = V((.12+sh, .2, 0)); hx = lerp((0, -.40, 1.21), (0, -.42, 1.17), q)
         t0.pose(root, 0, lh=V(hx)+V((-.12, 0, .0)), rh=V(hx)+V((.12, 0, 0)), ldir=(.5, -.2, .9), rdir=(-.5, -.2, .9), curl=(.6, .6), head=(.22*(1-k)-.05*k, .05*math.sin(T*3), .35*q*math.sin((T-w)*7)), look=(.3*q*math.sin((T-w)*7), -.35*(1-k)), brow=.7+.5*k, browtilt=.4, mouth=.08+.6*k*(1-q)+.12*q, blink=blink(T, .2)*(1-k))
@@ -175,13 +175,13 @@ def daheim(a, b):
     return u
 def splitL(a, b):
     s = apartment(False); t0 = Human('torben', **TO); f = tiny(.21); c = Cam(); A = [caps(.025, .02, 1, plush(), None) for _ in range(2)]
-    [vis(q, False) for g in f.arms for q in (g.a, g.b)]; [vis(g.h, False) for g in f.arms]; HB = [ball(.03, mat('#b8d957', .9, .6, 60)) for _ in range(2)]
+    [vis(q, False) for g in f.arms for q in (g.a, g.b)]; [vis(g.h, False) for g in f.arms]; HB = [ball(.03, mat('#b8d957', .9, .6, 60)) for _ in range(2)]; vis(t0.karte, False)
     def u(T):
-        s['upd'](T); p = .5+.5*math.sin(T*4.5); st = ease(p, .1, .9); r = lerp(.15, .37, st); root = V((-.18, .1, 0)); y, z = -.36, 1.17
+        s['upd'](T); p = .5+.5*math.sin(T*4.5); st = ease(p, .1, .9); r = lerp(.15, .315, st); root = V((-.18, .1, 0)); y, z = -.36, 1.17
         t0.pose(root, 0, lean=(0, .03*math.sin(T*2)), lh=(-r, y, z), rh=(r, y, z), ldir=(.8, -.1, .5), rdir=(-.8, -.1, .5), curl=(.9, .9), head=(.1, .05*math.sin(T*4.5), .02*math.sin(T*50)*st), look=(0, -.35), brow=.2-.3*st, browtilt=-.35*st, blink=.45*st, mouth=.12+.3*st, smile=.5*st)
-        w = 1+.75*st; f.root.scale = (.21*w, .21, .21*(1-.12*st)); f.root.location = root+V((0, y-.02, z-.235)); f.pose(None, 0)
+        w = 1+.65*st; f.root.scale = (.21*w, .21, .21*(1-.12*st)); f.root.location = root+V((0, y-.02, z-.235)); f.pose(None, 0)
         for i, (o, h) in enumerate(zip(A, HB)): g = (-1, 1)[i]; p0 = root+V((g*.055*w, y-.02, z+.01)); p1 = root+V((g*(r+.0), y-.03, z+.03)); d = p1-p0; aim(o, p0, p1); o.scale = (1, 1, d.length); h.location = p1+V((g*.02, 0, 0))
-        c.set((-.16, -2.35, 1.35), (-.16, .1, 1.18), 33)
+        c.set((-.185, -2.55, 1.35), (-.185, .1, 1.17), 33)
     return u
 def splitR(a, b):
     s = apartment(False); g = Human('torben', skinc='#5fbf45', hair=TO['hair']); c = Cam(); GP = mat('#4fae3a', .25); br = empty(); rod((0, 0, -.12), (0, 0, .1), .016, mat('#c98a4a', .5), br); box((.075, .03, .05), mat('#c9ccd4', .3, metal=.7), br, (0, 0, .12)); box((.07, .028, .08), GP, br, (0, 0, .18), bev=.012)
@@ -191,6 +191,6 @@ def splitR(a, b):
     def u(T):
         s['upd'](T); w = math.sin(T*6); root = V((.02, .15, 0)); h = V((.235, -.20, 1.33+.06*w)); g.pose(root, 0, rh=h, lh=(-.32, -.15, 1.12+.03*math.sin(T*3)), ldir=(-.4, -.4, .6), rdir=(-.5, .0, .85), curl=(.15, .8), rhint=(1, .1, -.3), head=(-.03, -.12+.05*w, .1), look=(.35, .1), brow=.9, browtilt=.3, mouth=.18, smile=.35, blink=blink(T, .6))
         br.location = root+h+V((-.03, -.045, .04)); br.rotation_euler = (0, -.62, 0)
-        for i, q in enumerate(DR): p = (T*.9+i*.2) % 1; q.location = root+V((.17+.02*i, -.24, 1.3-1.25*p*p)); g = sanft(p, .1, 2); q.scale = (.8*g, .8*g, 1.3*g); vis(q, p < .95)
+        for i, q in enumerate(DR): p = (T*.9+i*.2) % 1; q.location = root+V((.17+.02*i, -.24, 1.3-1.25*p*p)); sg = sanft(p, .1, 2); q.scale = (.8*sg, .8*sg, 1.3*sg); vis(q, p < .95)
         c.set((.05, -2.35, 1.35), (.05, .1, 1.16), 33)
     return u

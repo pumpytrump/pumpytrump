@@ -261,7 +261,7 @@ class Human:
             # lanyard + badge
             K = mat('#20202a', .5)
             tube([(-.06, .02, 1.28), (-.075, -.1, 1.2), (-.03, -.142, 1.08), (0, -.15, 1.03)], [.006]*4, K, R, 8); tube([(.06, .02, 1.28), (.075, -.1, 1.2), (.03, -.142, 1.08), (0, -.15, 1.03)], [.006]*4, K, R, 8)
-            box((.055, .012, .075), mat('#7b3fd1', .4), R, (0, -.158, .985)); lathe([(1.25, .072), (1.275, .066), (1.29, .058)], cloth('#c9742a'), R, sy=.85)
+            s.karte = box((.055, .012, .075), mat('#7b3fd1', .4), R, (0, -.158, .985)); lathe([(1.25, .072), (1.275, .066), (1.29, .058)], cloth('#c9742a'), R, sy=.85)
             sh = cloth('#3b4a38'); s.pants = lathe([(.82, .152), (.76, .16), (.70, .155), (.66, .10)], sh, R, sy=.82)
             legm = sk; shoe = WH; armm = sk; r = (.058, .044, .034); rl = (.032, .028, .023); sx = .14; s.L = (.375, .37, .245, .235)
         s.sx = sx; s.legs = []; s.arms = []
@@ -349,6 +349,7 @@ class Human:
             a.h.set(c, d if d else c-a.k, curl[j], (lroll, rroll)[j], -i)
             if not s.fem: aim(a.sl, sh, a.k)
         s.head.rotation_euler = head
+        blink = max(0, min(1, blink))   # Blinzeln + halb geschlossen darf nie ueber 'ganz zu' hinausdrehen
         for q, up, lo, br, i in s.eyes:
             q.rotation_euler = (-look[1], 0, look[0]); th, tl = (-.42+blink*1.5, .75-blink*.6) if s.fem else (-.55+blink*1.55, .55-blink*.5)
             up.rotation_euler = (math.atan(.75*math.tan(th)), 0, 0); lo.rotation_euler = (math.atan(.75*math.tan(tl)), 0, 0)
