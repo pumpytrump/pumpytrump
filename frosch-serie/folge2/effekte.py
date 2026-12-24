@@ -1,5 +1,5 @@
 """Folge 2: HUD, Einblendungen, Toene. Wird von studio/compose.py in dessen Namensraum ausgefuehrt."""
-SPLIT = 'ziehen'; WAHL = [('ZIEHEN', 'y'), ('MALEN', 'g')]; DEEP = ('reinigung',); HIGH = ('klar',)
+SPLIT = 'ziehen'; TRENN = 18; WAHL = [('ZIEHEN', 'y'), ('MALEN', 'g')]; DEEP = ('reinigung',); HIGH = ('klar',)
 CROWD = ((C['spiel'], C['morgen']),); CHEER = C['spiel']+.6; TENSE = (C['rennt'], C['eingelaufen'])
 def hud(T):
     e = 25 if T < C['wokopf'] else 35 if T < C['klar']+.3 else 40; k = 0 if T < C['stinkt'] else 60 if T < C['grosser'] else 100

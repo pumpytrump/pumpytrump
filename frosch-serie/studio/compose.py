@@ -83,6 +83,7 @@ def _heart(d):
     for c, g in ((INK, 0), ((240, 45, 95, 255), 9)): d.ellipse(X(8+g, 14+g, 64-g/3, 68-g/3), fill=c); d.ellipse(X(56+g/3, 14+g, 112-g, 68-g/3), fill=c); d.polygon([tuple(X(13+g*1.3, 54)), tuple(X(107-g*1.3, 54)), tuple(X(60, 110-g*1.4))], fill=c)
 heart = smooth(120, 120, _heart)
 HOEHE = {}  # Untertitel, die woanders stehen sollen: {letzte Zeile: y}
+TRENN = 0   # Trennlinie im geteilten Bild um so viele Pixel nach rechts (hoechstens 25), damit sie nichts Wichtiges abschneidet
 exec(compile(open(F+'/effekte.py').read(), F+'/effekte.py', 'exec')); CI = [capimg(c) for c in CAP]
 yy, xx = np.mgrid[0:H, 0:W]; vig = 1-.30*np.clip((((xx/W-.5)*1.5)**2+((yy/H-.5)*1.35)**2)-.22, 0, 1)[..., None]; vig = vig.astype('float32')
 KORN = np.random.default_rng(5).random((H, W, 1), 'float32')
@@ -93,7 +94,7 @@ def base(T):
     i = min(int(T*SRC+1e-6), int(round(END*SRC))-1)
     if i < round(C[SPLIT]*SRC): im = gross(f'{FR}/main/{i:05d}.jpg', W)
     else:
-        if teil is None: teil = smooth(W, H, lambda d: d.polygon([tuple(X(574, 0)), tuple(X(W, 0)), tuple(X(W, H)), tuple(X(514, H))], fill=(255,)*4)).getchannel('A'); strich = smooth(W, H, lambda d: d.line(X(574, -40, 514, H+40), fill=(255,)*4, width=9*SS))
+        if teil is None: teil = smooth(W, H, lambda d: d.polygon([tuple(X(574+TRENN, 0)), tuple(X(W, 0)), tuple(X(W, H)), tuple(X(514+TRENN, H))], fill=(255,)*4)).getchannel('A'); strich = smooth(W, H, lambda d: d.line(X(574+TRENN, -40, 514+TRENN, H+40), fill=(255,)*4, width=9*SS))
         im = Image.new('RGB', (W, H)); im.paste(gross(f'{FR}/splitL/{i:05d}.jpg', 600), (0, 0)); r = Image.new('RGB', (W, H)); r.paste(gross(f'{FR}/splitR/{i:05d}.jpg', 600), (480, 0)); im.paste(r, (0, 0), teil); im.paste(strich, (0, 0), strich)
     return Image.fromarray((np.asarray(im)*vig+KORN).clip(0, 255).astype('uint8'))
 def frame(n):
