@@ -280,7 +280,7 @@ class Human:
             jaw = 1-(.30 if fem else .16)*max(0, -z)**1.2-(.06*max(0, z)); x = r*math.cos(a)*.138*jaw; y = r*math.sin(a)*.145*(1-.12*max(0, -z)); return (x, y, z*(.17 if fem else .185)+hz)
         mesh(*grid(hd, 40, 30), sk, H)
         for i in (-1, 1): ball(.032, sk, H, (i*.137, .01, hz-.005), (.45, .8, 1.15))
-        s.eyes = []; s.hl = []; ez = hz+.022; ex = .055; er = .037 if fem else .041; WHI = mat('#fbfaf5', .15)
+        s.eyes = []; s.hl = []; s.wimpern = []; ez = hz+.022; ex = .055; er = .037 if fem else .041; WHI = mat('#fbfaf5', .15)
         irc = mat({'mila': '#3f8f4f', 'torben': '#4a7fb5'}.get(style, '#5a3620'), .15); BL = mat('#0c0a0c', .1)
         lid = mat('#8a4fc7', .5) if style == 'mila' else skin(skinc if fem else '#c98f78')
         for i in (-1, 1):
@@ -290,7 +290,7 @@ class Human:
             up = empty(e2); up.rotation_mode = 'XYZ'; ball(er*1.09, lid, up, cut=(0, .5)); lo = empty(e2); lo.rotation_mode = 'XYZ'; ball(er*1.07, lid if not fem else sk, lo, cut=(.5, 1))
             if fem:
                 for k in range(5):
-                    a = (-.7+k*.35); rod((math.sin(a)*er*1.02, -math.cos(a)*er*1.07, 0), (math.sin(a)*er*1.35+i*.004, -math.cos(a)*er*1.6, .011), .0028, BL, up, .001, 6)
+                    a = (-.7+k*.35); wi = empty(up, (math.sin(a)*er*1.02, -math.cos(a)*er*1.07, 0)); wi.rotation_mode = 'XYZ'; s.wimpern.append((i, wi)); rod((0, 0, 0), (math.sin(a)*er*.33+i*.004, -math.cos(a)*er*.53, .011), .0028, BL, wi, .001, 6)
             br = tube([(-.032*1, -.004, -.004), (0, -.012, .006), (.032, -.002, 0)], [.004, .0075 if fem else .011, .004], mat(hair, .7), empty(H, (i*ex, -.137, ez+er*1.55)), 8).parent; br.rotation_mode = 'XYZ'; br['z0'] = br.location.z
             s.eyes.append((q, up, lo, br, i))
         if fem: ball(.016, sk, H, (0, -.152, hz-.03), (1, 1.2, .85)); ball(.011, sk, H, (0, -.148, hz-.012), (.9, 1, 2))
@@ -352,6 +352,8 @@ class Human:
         for q, up, lo, br, i in s.eyes:
             q.rotation_euler = (-look[1], 0, look[0]); th, tl = (-.42+blink*1.5, .75-blink*.6) if s.fem else (-.55+blink*1.55, .55-blink*.5)
             up.rotation_euler = (math.atan(.75*math.tan(th)), 0, 0); lo.rotation_euler = (math.atan(.75*math.tan(tl)), 0, 0)
+            for j, wi in s.wimpern:   # Wimpern stehen bei geschlossenem Auge nach vorn, nicht in die Wange
+                if j == i: wi.rotation_euler = (-.75*max(0, th), 0, 0)
             el = min(.252, -th-.17-look[1]); z = max(.001, min(1, (tl-th-.1)/.35)); s.hl[i > 0].location = (s.er*.2, -s.er*.883*math.cos(el), s.er*.883*math.sin(el)); s.hl[i > 0].scale = (z, .3, z)   # Lichtpunkt bleibt unter dem Lid und verschwindet, wenn das Auge zugeht
             br.location.z = br['z0']+brow*.018; br.rotation_euler = (0, i*browtilt, 0)
         mo = max(mouth, 0); w = 1+smile*.5-mo*.15; h = .13+mo*.85
